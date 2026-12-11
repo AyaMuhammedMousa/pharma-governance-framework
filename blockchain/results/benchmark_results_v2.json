@@ -1,0 +1,1238 @@
+{
+  "network": "Sepolia Testnet",
+  "contractVersion": "v2 (with WasteStatus extension)",
+  "contractAddress": "0x35c8fa1d319B6C413afc6244aa19904B95f0D35f",
+  "startedAt": "2026-11-20T17:25:13.854Z",
+  "finishedAt": "2026-11-20T21:16:49.411Z",
+  "complete": true,
+  "batchesPlanned": 20,
+  "totalTransactions": 100,
+  "operations": {
+    "createBatch": {
+      "operation": "createBatch",
+      "count": 20,
+      "gasUsed": {
+        "mean": 704720,
+        "median": 704722,
+        "stdDev": 9,
+        "p95": 704734,
+        "min": 704710,
+        "max": 704734
+      },
+      "confirmationTimeMs": {
+        "mean": 236046,
+        "median": 12402,
+        "stdDev": 398054,
+        "p95": 972964,
+        "min": 2829,
+        "max": 1017024
+      },
+      "feeEth": {
+        "mean": 0.000704719600035236,
+        "total": 0.014094392000704722
+      }
+    },
+    "approveBatch": {
+      "operation": "approveBatch",
+      "count": 20,
+      "gasUsed": {
+        "mean": 131546,
+        "median": 131546,
+        "stdDev": 0,
+        "p95": 131546,
+        "min": 131546,
+        "max": 131546
+      },
+      "confirmationTimeMs": {
+        "mean": 108759,
+        "median": 12176,
+        "stdDev": 300963,
+        "p95": 981755,
+        "min": 2403,
+        "max": 995569
+      },
+      "feeEth": {
+        "mean": 0.0001250344731052368,
+        "total": 0.0025006894621047364
+      }
+    },
+    "advanceStage": {
+      "operation": "advanceStage",
+      "count": 20,
+      "gasUsed": {
+        "mean": 363676,
+        "median": 363676,
+        "stdDev": 0,
+        "p95": 363676,
+        "min": 363676,
+        "max": 363676
+      },
+      "confirmationTimeMs": {
+        "mean": 108724,
+        "median": 12851,
+        "stdDev": 247494,
+        "p95": 604729,
+        "min": 11732,
+        "max": 940837
+      },
+      "feeEth": {
+        "mean": 0.0003461740927545733,
+        "total": 0.006923481855091466
+      }
+    },
+    "markExpired": {
+      "operation": "markExpired",
+      "count": 20,
+      "gasUsed": {
+        "mean": 132665,
+        "median": 132665,
+        "stdDev": 0,
+        "p95": 132665,
+        "min": 132665,
+        "max": 132665
+      },
+      "confirmationTimeMs": {
+        "mean": 111450,
+        "median": 12121,
+        "stdDev": 303541,
+        "p95": 981453,
+        "min": 8508,
+        "max": 1016167
+      },
+      "feeEth": {
+        "mean": 0.00013266499999336676,
+        "total": 0.002653299999867335
+      }
+    },
+    "markDisposed": {
+      "operation": "markDisposed",
+      "count": 20,
+      "gasUsed": {
+        "mean": 34828,
+        "median": 34828,
+        "stdDev": 0,
+        "p95": 34828,
+        "min": 34828,
+        "max": 34828
+      },
+      "confirmationTimeMs": {
+        "mean": 129698,
+        "median": 11922,
+        "stdDev": 302455,
+        "p95": 968703,
+        "min": 1858,
+        "max": 976886
+      },
+      "feeEth": {
+        "mean": 0.00003482799999999999,
+        "total": 0.0006965599999999998
+      }
+    }
+  },
+  "details": [
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Amoxicillin_01",
+      "batchId": 2,
+      "txHash": "0xc27a13acd9bc4fec45761015b51579195985beef311ddeafe963addc5592a3f8",
+      "blockNumber": 12176589,
+      "gasUsed": "704734",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704734,
+      "confirmationTimeMs": 10906
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Amoxicillin_01",
+      "batchId": 2,
+      "txHash": "0xdb5501ca30328972befd860203988c281370500ff5a518afa4b790abcdc0adfe",
+      "blockNumber": 12176590,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 12349
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Amoxicillin_01",
+      "batchId": 2,
+      "txHash": "0x32891e66499c7de8b1006f199e6976c5fb5477b81f65596799c8e6808a7c1340",
+      "blockNumber": 12176591,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12167
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Amoxicillin_01",
+      "batchId": 2,
+      "txHash": "0xfd243d290d22072a7677b315dd6f02e26a8669d3292ded8e4e097be747d9e929",
+      "blockNumber": 12176592,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 12236
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Amoxicillin_01",
+      "batchId": 2,
+      "txHash": "0x906a0b9db96aa1d4648909d686986456f21b2fac099cca7394991b6bf99ddf13",
+      "blockNumber": 12176593,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 12434
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Ibuprofen_01",
+      "batchId": 3,
+      "txHash": "0x98002c88486b9e3fb71b5361aa7f23480826e81a6fef6c7b4b375b0f0a294aa4",
+      "blockNumber": 12176594,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1,
+      "feeEth": 0.00070471,
+      "confirmationTimeMs": 12368
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Ibuprofen_01",
+      "batchId": 3,
+      "txHash": "0x4884d4e6a11d8487441ab32efbc02774f8fdb874159fb1d6b300f7aec5133747",
+      "blockNumber": 12176595,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 10916
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Ibuprofen_01",
+      "batchId": 3,
+      "txHash": "0x435c7dfba68280930aefd69aef8475d4a9d7e0803c47c43e21fd3e07bdb70387",
+      "blockNumber": 12176596,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 11740
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Ibuprofen_01",
+      "batchId": 3,
+      "txHash": "0x5e9d7163bb7958104b5e73ad2c5738fa54173f9b54c0f2ad2df13d1d3d83752a",
+      "blockNumber": 12176597,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 12006
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Ibuprofen_01",
+      "batchId": 3,
+      "txHash": "0x8766123ccaf25e07225290165fc04cfb2dee7bf34d330584770c10ac810727ce",
+      "blockNumber": 12176598,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 12087
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Cetirizine_01",
+      "batchId": 4,
+      "txHash": "0x79e4e34523f5d0a3611b5b6976996a0500343f245a918276ed1efa71d9c246e2",
+      "blockNumber": 12176599,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 11404
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Cetirizine_01",
+      "batchId": 4,
+      "txHash": "0x83aae7a20dea3058c521f06c64bb21d6afe553d03f9aa6a488ae548c61adab8a",
+      "blockNumber": 12176600,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 24775
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Cetirizine_01",
+      "batchId": 4,
+      "txHash": "0x17e0058dc53b59aa849f76a76ce8496ea531784345793836f07dbda81a991ec7",
+      "blockNumber": 12176601,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12314
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Cetirizine_01",
+      "batchId": 4,
+      "txHash": "0x3e2e66ee42e8cdaae4a8516cc0a610cb45886c2ec4114c1b74a86f9b0484ee4c",
+      "blockNumber": 12176602,
+      "gasUsed": "132665",
+      "gasPriceGwei": 0.999999999,
+      "feeEth": 0.000132664999867335,
+      "confirmationTimeMs": 11069
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Cetirizine_01",
+      "batchId": 4,
+      "txHash": "0xa6a099c7a8fc61699ae8dde92ad051ac5e041396529f9fab2fb5a0d8b7cc1ab8",
+      "blockNumber": 12176603,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 422258
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Metformin_01",
+      "batchId": 5,
+      "txHash": "0x5e85056545075d3d99e2d3833b1ca902586e9babeada0e39378338d8d725eb11",
+      "blockNumber": 12176634,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1,
+      "feeEth": 0.00070471,
+      "confirmationTimeMs": 22157
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Metformin_01",
+      "batchId": 5,
+      "txHash": "0xcbdfc2bbf4ff54893f780c22f487248ecbf01320c2fe7dfb429a69f5c53b109e",
+      "blockNumber": 12176635,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1.000000001,
+      "feeEth": 0.000131546000131546,
+      "confirmationTimeMs": 12071
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Metformin_01",
+      "batchId": 5,
+      "txHash": "0xa90e8836d66bf4f75a82750c9f267cdf091217f15e33459deec59613dc7c3afc",
+      "blockNumber": 12176636,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12231
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Metformin_01",
+      "batchId": 5,
+      "txHash": "0x26b7d8f68fd3ee12c85772235827f7dfc887fded743d09b3cf0d53c673e5993c",
+      "blockNumber": 12176637,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 12399
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Metformin_01",
+      "batchId": 5,
+      "txHash": "0x165ee27db143a4e9d43fb10dc99eceee3a45ebf166196460182ead5665ff314f",
+      "blockNumber": 12176638,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 11211
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Omeprazole_01",
+      "batchId": 6,
+      "txHash": "0x14b4811aeae93975c4253390506535ee841b145bad9425bda1396fca70fcfd86",
+      "blockNumber": 12176639,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 12151
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Omeprazole_01",
+      "batchId": 6,
+      "txHash": "0x3cd344c9467b194214275561f7848daca16864ede735fe57e8614e049dbb50a0",
+      "blockNumber": 12176640,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 11354
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Omeprazole_01",
+      "batchId": 6,
+      "txHash": "0x335f38ae0804e9f9dad2b48fffcd3d477e32e467f5157d69a8561d548622d899",
+      "blockNumber": 12176641,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12052
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Omeprazole_01",
+      "batchId": 6,
+      "txHash": "0xa553a2520fbe5e9d08bc0fa6afeaf2ae5c5874744bffaab28bbe97457880447f",
+      "blockNumber": 12176642,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 13141
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Omeprazole_01",
+      "batchId": 6,
+      "txHash": "0xde39cd31a67f9a7941c3cd14c888b5e97deb308e572693c05202d228cd5a272b",
+      "blockNumber": 12176643,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 10661
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Amoxicillin_02",
+      "batchId": 7,
+      "txHash": "0x8bcebf0e8e7a10f3b8f90c2b0dc4f380eafd867f662fa1f18564ac7e283ef760",
+      "blockNumber": 12176644,
+      "gasUsed": "704734",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704734,
+      "confirmationTimeMs": 1017024
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Amoxicillin_02",
+      "batchId": 7,
+      "txHash": "0x21241ab8ac11bef2f408829f88596bda1a5d72415c724e693d3b1aadd9dfd8ce",
+      "blockNumber": 12176719,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 2470
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Amoxicillin_02",
+      "batchId": 7,
+      "txHash": "0x0da3ca88633ccd7fc5e90ef7a12ffb83d3480c7f978a3d4e251b9ba7c199c3d6",
+      "blockNumber": 12176720,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 13420
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Amoxicillin_02",
+      "batchId": 7,
+      "txHash": "0xb8ae832c69a0f174048d46160c90ae340b0c9402c8f54b89edd0fbf8582c1292",
+      "blockNumber": 12176721,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 11799
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Amoxicillin_02",
+      "batchId": 7,
+      "txHash": "0xf4b0a06651b10986bcee63169858fbbdd5295069876a59c2b8af2221df6bad64",
+      "blockNumber": 12176722,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 968703
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Ibuprofen_02",
+      "batchId": 8,
+      "txHash": "0x01882425ac40e1c0187e263374a6e3ce3c61cc64a8ff91ec7b875566dc4fade0",
+      "blockNumber": 12176798,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1,
+      "feeEth": 0.00070471,
+      "confirmationTimeMs": 2829
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Ibuprofen_02",
+      "batchId": 8,
+      "txHash": "0x5cf27fc1d03bc5e4e4d42cb02187847f6fb074fe735e347fb52447579f3b0661",
+      "blockNumber": 12176799,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 981755
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Ibuprofen_02",
+      "batchId": 8,
+      "txHash": "0xee339ff658d8b969ff874ab029017a4d6156f75f12b799f946ad5d424e8acaa2",
+      "blockNumber": 12176870,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 940837
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Ibuprofen_02",
+      "batchId": 8,
+      "txHash": "0x2ed590aa1ddef2653abe276283b226bc77cc157eec9e3d8a7c245d6589143906",
+      "blockNumber": 12176942,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 1016167
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Ibuprofen_02",
+      "batchId": 8,
+      "txHash": "0x14379d43ba644181403f9620d451a19031b96d35cf739c2c42cf3e85d40ed4dc",
+      "blockNumber": 12177017,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 24878
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Cetirizine_02",
+      "batchId": 9,
+      "txHash": "0x5719e7aa7bbec0595f3db02adde9357385375ed39d1c44c49293eff5317397d9",
+      "blockNumber": 12177018,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1.000000001,
+      "feeEth": 0.000704722000704722,
+      "confirmationTimeMs": 907323
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Cetirizine_02",
+      "batchId": 9,
+      "txHash": "0x37edc039e192976b6ab5c72a35c0cbaa9c21cffb4386c28402ab6f5d426b2a7c",
+      "blockNumber": 12177088,
+      "gasUsed": "131546",
+      "gasPriceGwei": 0.999999999,
+      "feeEth": 0.000131545999868454,
+      "confirmationTimeMs": 995569
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Cetirizine_02",
+      "batchId": 9,
+      "txHash": "0xa4063d219fb3ab424abaa709760dd41291927c7b9e124fd6a92c76d12158ad60",
+      "blockNumber": 12177164,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 381307
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Cetirizine_02",
+      "batchId": 9,
+      "txHash": "0x6f3ccd2376c27008c0b6866149ae89ba8936dc8d29c14c5d022bf371a820cdff",
+      "blockNumber": 12177193,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 8508
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Cetirizine_02",
+      "batchId": 9,
+      "txHash": "0x49fb9bb4f6f19f6ab85a78a406b39579b0ee936033e244fda6cdc5fad7afc92e",
+      "blockNumber": 12177194,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 976886
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Metformin_02",
+      "batchId": 10,
+      "txHash": "0xdd6b4f8f8cf427332c7f2ff939ecf1c19fb79e600038a54c7893a3395ac9aeda",
+      "blockNumber": 12177270,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1,
+      "feeEth": 0.00070471,
+      "confirmationTimeMs": 972964
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Metformin_02",
+      "batchId": 10,
+      "txHash": "0xe141cc0b95d178ca75100db51fa9d55413e15455e704a0d9ed59e433421e4bbb",
+      "blockNumber": 12177345,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 5480
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Metformin_02",
+      "batchId": 10,
+      "txHash": "0x13e09ab73303ae31d26445eb4139b16dce236555c94628d2c9341b60f9320665",
+      "blockNumber": 12177346,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12907
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Metformin_02",
+      "batchId": 10,
+      "txHash": "0x765d4fd24829837a5308c804a05168425b38b8d38b24a9897a167d8c5e3000b9",
+      "blockNumber": 12177347,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 981453
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Metformin_02",
+      "batchId": 10,
+      "txHash": "0x9953ba4d735c026fc59bdafbae3adda85bbbfc6a94fa5a08af9c0a22a6963d5d",
+      "blockNumber": 12177419,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 1858
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Omeprazole_02",
+      "batchId": 11,
+      "txHash": "0x30d38b189a2503114630afcdbe312ddbe3e6156dc3019c9ffc818345a97ea97c",
+      "blockNumber": 12177420,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 700538
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Omeprazole_02",
+      "batchId": 11,
+      "txHash": "0x5a4cf48670bae22341a6558bcbebcdc2e458026f95c9e541da0acafe153c76a2",
+      "blockNumber": 12177467,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 7837
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Omeprazole_02",
+      "batchId": 11,
+      "txHash": "0xc9a1a16825a0d595da6a738c49567b4419430849488325564545e1b235a6d1ab",
+      "blockNumber": 12177468,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 604729
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Omeprazole_02",
+      "batchId": 11,
+      "txHash": "0xc6c40fbadd39a33a983ee2fc7d6f6d82a1cf9c8ea8f63f1cfbe41d4f4805b933",
+      "blockNumber": 12177510,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 18432
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Omeprazole_02",
+      "batchId": 11,
+      "txHash": "0x855ee9167fa58a0c12b34e174130533d9900e24d588f8012194723b3603da3ab",
+      "blockNumber": 12177512,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 12225
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Amoxicillin_03",
+      "batchId": 12,
+      "txHash": "0x7b419c55af8fe0df69206618553b5bf29609ff52df1037321ff7ff219d8bd205",
+      "blockNumber": 12177513,
+      "gasUsed": "704734",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704734,
+      "confirmationTimeMs": 908998
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Amoxicillin_03",
+      "batchId": 12,
+      "txHash": "0xb457f3fb877c8091104fb5712dad7eb128c5fafb9874c8256810a00c8066a61e",
+      "blockNumber": 12177586,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 2403
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Amoxicillin_03",
+      "batchId": 12,
+      "txHash": "0xdde20fd5447e14be17023c61f28ee026c594f45d542182240bcb0fc5aa2936e4",
+      "blockNumber": 12177587,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 13077
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Amoxicillin_03",
+      "batchId": 12,
+      "txHash": "0xcb2e444ac1ca26dd0529ee50e0b34d4be1722b852762719ac876f69d803e9495",
+      "blockNumber": 12177588,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 24472
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Amoxicillin_03",
+      "batchId": 12,
+      "txHash": "0xe78ed155cf4187a3f9aeb5874aeaa6362d66f12eb25d7ac6e8a64ac143725487",
+      "blockNumber": 12177589,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1.000000001,
+      "feeEth": 0.000034828000034828,
+      "confirmationTimeMs": 11352
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Ibuprofen_03",
+      "batchId": 13,
+      "txHash": "0x3b9185878d752c2d5a997a478b3d7255b6862523dce3e321b89317f6a14f334e",
+      "blockNumber": 12177590,
+      "gasUsed": "704710",
+      "gasPriceGwei": 0.999999999,
+      "feeEth": 0.00070470999929529,
+      "confirmationTimeMs": 11246
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Ibuprofen_03",
+      "batchId": 13,
+      "txHash": "0x4bde37c1aeac70bb3e5e68f86782579183da3c1f4fe429a4ebac184a50afa755",
+      "blockNumber": 12177591,
+      "gasUsed": "131546",
+      "gasPriceGwei": 0.010000017,
+      "feeEth": 0.000001315462236282,
+      "confirmationTimeMs": 12385
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Ibuprofen_03",
+      "batchId": 13,
+      "txHash": "0x5db78bfdeb8ec658546f849c90c641c56b5c0c69de424651408dd72c2a8b9b89",
+      "blockNumber": 12177592,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12475
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Ibuprofen_03",
+      "batchId": 13,
+      "txHash": "0x022154fb953f9189edfe984ddc1191b339cf18ed988f60833f43feb843991b5d",
+      "blockNumber": 12177593,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 12958
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Ibuprofen_03",
+      "batchId": 13,
+      "txHash": "0x3b42829cedd12e7796b1af2e8b2b60e8b5779203c36078a2a0f888514472ad75",
+      "blockNumber": 12177594,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 10922
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Cetirizine_03",
+      "batchId": 14,
+      "txHash": "0x9b7088414c16742687fff5e5232c9ea67ba17bc393f3756f4490641abb715219",
+      "blockNumber": 12177595,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 23340
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Cetirizine_03",
+      "batchId": 14,
+      "txHash": "0x6ef6b4066145c35160d0280449357e0f2e6438062e24821245b824e9c84851f4",
+      "blockNumber": 12177596,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 12280
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Cetirizine_03",
+      "batchId": 14,
+      "txHash": "0x41d7d6311b0d7ba78510509f0b1d2b908d6aaa462141c58f23d14e435c3c822a",
+      "blockNumber": 12177597,
+      "gasUsed": "363676",
+      "gasPriceGwei": 0.999999999,
+      "feeEth": 0.000363675999636324,
+      "confirmationTimeMs": 24549
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Cetirizine_03",
+      "batchId": 14,
+      "txHash": "0xb2350b7b4ac304ebd1aab22271e29b1d970b3cb81802b99b8ddaba5980fab6bb",
+      "blockNumber": 12177598,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 11286
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Cetirizine_03",
+      "batchId": 14,
+      "txHash": "0x968d35afb47018ac22105e73e95c2e0545f7f91a14104bb753b0cb6ebc9f3a4c",
+      "blockNumber": 12177599,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 23980
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Metformin_03",
+      "batchId": 15,
+      "txHash": "0x46c94ca3730db40f38bb391f457af7d9f6d1feba6a13d9c769caaf798146149d",
+      "blockNumber": 12177600,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1,
+      "feeEth": 0.00070471,
+      "confirmationTimeMs": 12333
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Metformin_03",
+      "batchId": 15,
+      "txHash": "0x3d76d0b2e61484bb3a743f5403c5be281f3daa48b72486cb81bfa309023e350f",
+      "blockNumber": 12177601,
+      "gasUsed": "131546",
+      "gasPriceGwei": 0.999999999,
+      "feeEth": 0.000131545999868454,
+      "confirmationTimeMs": 11600
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Metformin_03",
+      "batchId": 15,
+      "txHash": "0xb7c3bba0618a35578ef97f5f9fd3ac0d9a527d0686a5c63a1644d01c111fe33d",
+      "blockNumber": 12177602,
+      "gasUsed": "363676",
+      "gasPriceGwei": 0.037500015,
+      "feeEth": 0.00001363785545514,
+      "confirmationTimeMs": 25056
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Metformin_03",
+      "batchId": 15,
+      "txHash": "0x37f502c3d5a88e0bed2de805f3ccf94866f37ae83601f503611ddaa93e7c6c89",
+      "blockNumber": 12177603,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 10842
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Metformin_03",
+      "batchId": 15,
+      "txHash": "0x68b6ab34e83ed1e80942586a65a7c50b05d0c601bd6288cac8ad4464cec396dd",
+      "blockNumber": 12177604,
+      "gasUsed": "34828",
+      "gasPriceGwei": 0.999999999,
+      "feeEth": 0.000034827999965172,
+      "confirmationTimeMs": 13468
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Omeprazole_03",
+      "batchId": 16,
+      "txHash": "0x70f1c9392aed66f0288a69e1885991be0c33e01ceba4eecfb0b8ea1fcb615063",
+      "blockNumber": 12177605,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 12187
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Omeprazole_03",
+      "batchId": 16,
+      "txHash": "0x91aa6d83aa10f5cf700ace62d7a9cdb7f17aad4f055176f2efe5f21c867c92c8",
+      "blockNumber": 12177606,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 10659
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Omeprazole_03",
+      "batchId": 16,
+      "txHash": "0x8ba102c55f323315bddd49d1d79c885f7e39240e845c508ee2cfc110fbd15cff",
+      "blockNumber": 12177607,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 11732
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Omeprazole_03",
+      "batchId": 16,
+      "txHash": "0x7174ebddecd68559468361471de87b97dbed12147ff9506ad8606cc88117c87a",
+      "blockNumber": 12177608,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 12341
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Omeprazole_03",
+      "batchId": 16,
+      "txHash": "0x6570838176c3f9f41aa4ecf86c937c7ef199c3562a7dd860b8fcacf260f986bb",
+      "blockNumber": 12177609,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 11756
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Amoxicillin_04",
+      "batchId": 17,
+      "txHash": "0xe1ba3dca88c4a4c37d5e58b71068b589a7e9285b985fe4abb3b6253a6a190886",
+      "blockNumber": 12177610,
+      "gasUsed": "704734",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704734,
+      "confirmationTimeMs": 23631
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Amoxicillin_04",
+      "batchId": 17,
+      "txHash": "0x0721fc5cd38e03e1d5efe5b9c927aa3f974190670171fddaa1eac726c74be129",
+      "blockNumber": 12177611,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 12443
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Amoxicillin_04",
+      "batchId": 17,
+      "txHash": "0x971b7be50461ea7b083aafba7cfbf9031af01060c3c5ab38aa3e662c4bc182a8",
+      "blockNumber": 12177612,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 11856
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Amoxicillin_04",
+      "batchId": 17,
+      "txHash": "0xf64643f6935693cf35f2265c236bc6bcaa474b8af8cf43efb3b6caac4181f4a2",
+      "blockNumber": 12177613,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 11867
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Amoxicillin_04",
+      "batchId": 17,
+      "txHash": "0xe0ad0fc1d3cf799d521fde8629f24a394b6df7d8d1c51cee181dd307d5d983df",
+      "blockNumber": 12177614,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 23926
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Ibuprofen_04",
+      "batchId": 18,
+      "txHash": "0x6deb251a09e551d8847a0cb1c76ec7090f25d6a50de8a43283dc4da66a29f916",
+      "blockNumber": 12177615,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1.000000001,
+      "feeEth": 0.00070471000070471,
+      "confirmationTimeMs": 24047
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Ibuprofen_04",
+      "batchId": 18,
+      "txHash": "0xb68861c76a7409aa1c2c2735a10332fc4e6aa46141ec977c8da959a64671fc89",
+      "blockNumber": 12177616,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 12319
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Ibuprofen_04",
+      "batchId": 18,
+      "txHash": "0xe9103aff9e022812634498801026f48b6648f9baf3c69dafc0a7c89a4d87649b",
+      "blockNumber": 12177617,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 23703
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Ibuprofen_04",
+      "batchId": 18,
+      "txHash": "0x1035d870dd4bd394bea801177d96e710e96373476ff876ee4f44e722be35a007",
+      "blockNumber": 12177618,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 12986
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Ibuprofen_04",
+      "batchId": 18,
+      "txHash": "0x873d0e58d93d6a0b906dffa2c9ca43c9eb457fd702ece31cc2b1bb8ca47a218c",
+      "blockNumber": 12177619,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 11256
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Cetirizine_04",
+      "batchId": 19,
+      "txHash": "0xe5f982a91665c9703d8a3c3891703fd5e04409906f67e4b05cf96798a956f9db",
+      "blockNumber": 12177620,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 11263
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Cetirizine_04",
+      "batchId": 19,
+      "txHash": "0xb6953f6eb244a8cc3fa7ca2c0684b560c2c2bd0eb439b99019db38a08a90368c",
+      "blockNumber": 12177621,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 12420
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Cetirizine_04",
+      "batchId": 19,
+      "txHash": "0x9d982cb0444c6aae746a1cf50b22fcbadcf988d2cc7415ed06f3ccfffbd33022",
+      "blockNumber": 12177622,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12502
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Cetirizine_04",
+      "batchId": 19,
+      "txHash": "0xc04c3c819cec7942e4b67e61bbcfa5d7e2189f9776814acc0bab9013a81a07ac",
+      "blockNumber": 12177623,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 11794
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Cetirizine_04",
+      "batchId": 19,
+      "txHash": "0xe03dfab8ab5f7cdc47b8272ffb6d8a59d64f04ce60018d5b4fe3b4daa3c6e7bb",
+      "blockNumber": 12177624,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 11562
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Metformin_04",
+      "batchId": 20,
+      "txHash": "0x346f82dd1c3da10bf77c33d8afc04763776b6a2c7394dee49f3a9f5193534ac4",
+      "blockNumber": 12177625,
+      "gasUsed": "704710",
+      "gasPriceGwei": 1,
+      "feeEth": 0.00070471,
+      "confirmationTimeMs": 11769
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Metformin_04",
+      "batchId": 20,
+      "txHash": "0x8b150545972f89e3ffb0d88717a64fdd04e41cd4a59a7629d739e356e6f29bea",
+      "blockNumber": 12177626,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 12301
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Metformin_04",
+      "batchId": 20,
+      "txHash": "0x59117d6179a2b22790183b1d4d8f94f9ca256a690538cd7d94e878712ea0f030",
+      "blockNumber": 12177627,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 12795
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Metformin_04",
+      "batchId": 20,
+      "txHash": "0x1cf6e4b318cb410953d52b96c8418e6065762490c569bc93dba2153bd922ae17",
+      "blockNumber": 12177628,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 11466
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Metformin_04",
+      "batchId": 20,
+      "txHash": "0x223dbd9f9cda49e04c3ba644b1aa5d7c82f098497dc967238f0de6473156054f",
+      "blockNumber": 12177629,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 11148
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "BenchV2_Omeprazole_04",
+      "batchId": 21,
+      "txHash": "0x53b69ca6f3af1c5166338926d0ef6d7fc11c281c2e591e62c425b29ddd8505a2",
+      "blockNumber": 12177630,
+      "gasUsed": "704722",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000704722,
+      "confirmationTimeMs": 12435
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "BenchV2_Omeprazole_04",
+      "batchId": 21,
+      "txHash": "0x7703ced37db45cc6544c84a4a57ec0623db9e2e3314cd1bbc21eec41a3027b04",
+      "blockNumber": 12177631,
+      "gasUsed": "131546",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000131546,
+      "confirmationTimeMs": 11802
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "BenchV2_Omeprazole_04",
+      "batchId": 21,
+      "txHash": "0x573af30e11db9633576e299f637ae707bfe278ab765b545b610963f689ff5bdb",
+      "blockNumber": 12177632,
+      "gasUsed": "363676",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000363676,
+      "confirmationTimeMs": 13027
+    },
+    {
+      "operation": "markExpired",
+      "drugName": "BenchV2_Omeprazole_04",
+      "batchId": 21,
+      "txHash": "0x786f57a836a86939a4b9db57e19ccec647a2ce4f64d4d021aae4d0445883e2ae",
+      "blockNumber": 12177633,
+      "gasUsed": "132665",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000132665,
+      "confirmationTimeMs": 11776
+    },
+    {
+      "operation": "markDisposed",
+      "drugName": "BenchV2_Omeprazole_04",
+      "batchId": 21,
+      "txHash": "0x4c61fc2abd82eae344c05e7754d93e69cc5c87313df1214328770c5d22f7bf6d",
+      "blockNumber": 12177634,
+      "gasUsed": "34828",
+      "gasPriceGwei": 1,
+      "feeEth": 0.000034828,
+      "confirmationTimeMs": 11380
+    }
+  ],
+  "walletBalanceEth": {
+    "before": "0.032383803138187197",
+    "after": "0.00551537982041894"
+  }
+}

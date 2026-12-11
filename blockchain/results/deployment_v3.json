@@ -1,0 +1,10 @@
+{
+  "contract": "DrugTraceability v3",
+  "address": "0x4A11099EbAb8e4a1A90C714f160C124894623FDD",
+  "chainId": 11155111,
+  "eda": "0x1A73ceC56d6E2dF0d65FcEa94217dcad8d8439Bc",
+  "deploymentTx": "0xd65c2d5837478e5a04dd8c5c16073045003eafb33684aeeb6ee7a8157733d7f1",
+  "gasUsed": "33872532",
+  "blockNumber": 12308794,
+  "deployedAt": "2026-12-10T11:55:39.842Z"
+}

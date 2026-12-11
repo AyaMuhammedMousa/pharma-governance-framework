@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmaceutical Supply-Chain Traceability | Proof of Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!--
+  English version of index.html (added Nov 2026 for Paper 2 screenshots).
+  Same endpoints and same logic as the Arabic dashboard; only the language and layout direction differ.
+  One read-only addition: the batch card also shows the end-of-life (waste) status from
+  GET /api/batch/:id/waste-status, so Scenario 3 (Expired → Disposed) can be shown on screen.
+  Open it at: http://localhost:3000/index_en.html?batchId=1
+  v3 (Dec 2026): role-based actions card (G12). A user signs in with their role token; the page asks
+  /api/whoami for the role and shows only that role's actions. The token is kept in memory only (never stored).
+  The batch card also shows the regulatory status (recall, quarantine, custodian), and the timeline shows
+  who performed each stage.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 30px;
+    color: #1a1a2e;
+  }
+  .header { text-align: center; margin-bottom: 8px; }
+  .header h1 { color: #16213e; font-weight: 800; font-size: 2rem; margin-bottom: 4px; }
+  .header .subtitle {
+    font-weight: 600; font-size: 0.95rem;
+    background: #e8f5ec; color: #1e7e42;
+    display: inline-block; padding: 4px 16px;
+    border-radius: 20px; margin-bottom: 30px;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+
+  .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); min-width: 0; }
+  .card h2 {
+    font-size: 1.1rem; font-weight: 700; color: #16213e;
+    margin: 0 0 16px 0; padding-bottom: 12px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .card .section-caption { font-size: 0.78rem; color: #718096; margin: -8px 0 10px 0; }
+  .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f4f4f4; font-size: 0.92rem; gap: 12px; }
+  .row:last-child { border-bottom: none; }
+  .row .label { color: #718096; }
+  .row .value { font-weight: 700; color: #1a1a2e; text-align: right; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+  .badge-green { background: #e8f5ec; color: #1e7e42; }
+  .badge-red { background: #fdecec; color: #c0392b; }
+  .badge-amber { background: #fff4e0; color: #a65f00; }
+  .badge-gray { background: #eef0f2; color: #718096; }
+  .stat-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .stat-box { flex: 1; background: #f8f9fb; border-radius: 10px; padding: 14px; text-align: center; }
+  .stat-box .num { font-size: 1.5rem; font-weight: 800; color: #16213e; }
+  .stat-box.alert .num { color: #c0392b; }
+  .stat-box .caption { font-size: 0.78rem; color: #718096; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { text-align: left; color: #718096; font-weight: 600; padding: 8px 6px; border-bottom: 1px solid #eee; font-size: 0.78rem; }
+  td { padding: 8px 6px; border-bottom: 1px solid #f4f4f4; }
+  tr:last-child td { border-bottom: none; }
+  tr.anomaly-row { background: #fef7f7; }
+  .drug-list { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+  .drug-item { background: #f8f9fb; border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .drug-item .name { font-weight: 700; font-size: 0.9rem; }
+  .drug-item .meta { font-size: 0.75rem; color: #718096; margin-top: 2px; }
+  .drug-item .price { font-weight: 700; color: #16213e; font-size: 0.9rem; white-space: nowrap; }
+  .rating { color: #f5a623; font-size: 0.75rem; }
+  .match { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; }
+  .match-3 { background: #e8f5ec; color: #1e7e42; }
+  .match-2, .match-1 { background: #fff4e0; color: #a65f00; }
+  .match-0 { background: #fdecec; color: #c0392b; }
+  .query-box { background: #f0f4f8; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.82rem; }
+  .loading { color: #a0aec0; text-align: center; padding: 20px; font-size: 0.85rem; }
+  .link { color: #1e7e42; text-decoration: underline; font-weight: 600; }
+  select.drug-select {
+    font-family: inherit; padding: 10px; border-radius: 8px;
+    border: 1px solid #ddd; width: 100%; margin-bottom: 16px;
+    font-size: 0.9rem; background: white; color: #1a1a2e;
+  }
+  .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
+  .timeline-step {
+    display: flex; align-items: flex-start; gap: 12px;
+    position: relative; padding-bottom: 20px;
+  }
+  .timeline-step:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #1e7e42; flex-shrink: 0; margin-top: 2px;
+    position: relative; z-index: 1;
+  }
+  .timeline-step.pending .timeline-dot { background: #d0d5dc; }
+  .timeline-line {
+    position: absolute; left: 6px; top: 16px; bottom: 0;
+    width: 2px; background: #d0d5dc;
+  }
+  .timeline-step:last-child .timeline-line { display: none; }
+  .timeline-label { font-weight: 700; font-size: 0.85rem; color: #1a1a2e; }
+  .timeline-step.pending .timeline-label { color: #a0aec0; }
+  .timeline-time { font-size: 0.75rem; color: #718096; margin-top: 2px; }
+  .role-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .role-bar input { font-family: inherit; flex: 1; min-width: 240px; padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 0.9rem; }
+  .btn { font-family: inherit; font-weight: 700; font-size: 0.85rem; padding: 9px 14px; border-radius: 8px; border: 1px solid #1e7e42; background: #1e7e42; color: white; cursor: pointer; }
+  .btn.secondary { background: white; color: #1e7e42; }
+  .btn.danger { background: #c0392b; border-color: #c0392b; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .msg { margin-top: 12px; font-size: 0.85rem; }
+  .msg.ok { color: #1e7e42; } .msg.err { color: #c0392b; }
+  .subhead { font-weight: 700; font-size: 0.85rem; color: #16213e; margin: 18px 0 8px; }
+
+  .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .kv { background: #f8f9fb; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .kv .label { font-size: 0.78rem; color: #718096; }
+  .kv .value { font-weight: 700; font-size: 1rem; color: #1a1a2e; }
+
+  .forecast-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.78rem; color: #718096; margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .lg { display: inline-block; }
+  .lg-actual { width: 8px; height: 8px; border-radius: 50%; background: #16213e; }
+  .lg-forecast { width: 16px; height: 2px; background: #1e7e42; }
+  .lg-band { width: 16px; height: 10px; background: rgba(30,126,66,0.14); }
+  .chart-note { font-size: 0.78rem; color: #718096; margin-top: 8px; }
+  .table-title { font-weight: 700; font-size: 0.85rem; color: #16213e; margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .forecast-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 16px; }
+    .header h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏥 Pharmaceutical Supply-Chain Traceability System</h1>
+  <div class="subtitle">Proof of concept · EDA-governance model (research abstraction, not an EDA deployment)</div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>System Status <span id="status-dot" class="badge badge-gray">Loading...</span></h2>
+    <div id="status-content" class="loading">Connecting to the network...</div>
+  </div>
+
+  <div class="card">
+    <h2>🔐 Role-based Actions <span id="role-label" class="badge badge-gray">Not signed in</span></h2>
+    <div class="section-caption">Sign in with your role token (EDA, manufacturer or distributor). Only the actions assigned to that role are shown; the backend signs with that role's own wallet, and the smart contract checks the role again.</div>
+    <div class="role-bar">
+      <input id="role-token" type="password" autocomplete="off" placeholder="Role token">
+      <button class="btn" id="role-signin">Sign in</button>
+      <button class="btn secondary" id="role-signout" style="display:none;">Sign out</button>
+    </div>
+    <div id="role-actions"></div>
+    <div id="role-msg" class="msg"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>📦 Batch Details <span id="batch-id-label" class="badge badge-gray">Batch #-</span></h2>
+      <div id="batch-content" class="loading">Loading...</div>
+      <div id="timeline-content" style="margin-top: 16px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>🌡️ Sensor Monitoring &amp; Anomaly Labels</h2>
+      <div id="anomaly-content" class="loading">Loading...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📈 Pharmaceutical Demand Forecast</h2>
+    <div id="forecast-content" class="loading">Loading...</div>
+  </div>
+
+  <div class="card">
+    <h2>💊 Registered Product Catalog</h2>
+    <div class="section-caption">Prices are in Indian Rupees (INR) as given in the source dataset (Indian market), without conversion.</div>
+    <div id="catalog-content" class="loading">Loading...</div>
+  </div>
+
+  <div class="card">
+    <h2>🤖 Alternative-selection Decision Support (v2)</h2>
+    <div class="section-caption">Alternatives are matched on the active ingredient(s) first, then strength, then dosage form and release type; equivalents are ranked cheapest first and discontinued products are excluded. Same-class products are shown only when no same-ingredient product exists, and are flagged for pharmacist review. Prices in Indian Rupees (INR) from the source dataset (Indian market). Decision support only: the pharmacist decides.</div>
+    <select id="drug-select" class="drug-select">
+      <option>Loading...</option>
+    </select>
+    <div id="recommendation-content" class="loading">Select a product to view similar alternatives</div>
+  </div>
+
+</div>
+
+<script>
+  const API = 'http://localhost:3000';
+  const LOCALE = 'en-GB';
+
+  // Fill a card and drop the "loading" class (grey, centred, padded), which the Arabic page leaves on some cards.
+  function fill(id, html) {
+    const el = document.getElementById(id);
+    el.className = '';
+    el.innerHTML = html;
+  }
+
+  // Fetch JSON and throw on non-2xx, so each card's catch shows a message instead of "undefined".
+  async function getJSON(url) {
+    const response = await fetch(url);
+    const body = await response.json().catch(() => null);
+    if (!response.ok) {
+      const err = new Error((body && body.error) || ('HTTP ' + response.status));
+      err.status = response.status;
+      throw err;
+    }
+    return body;
+  }
+
+  // Batch id from the URL, e.g. localhost:3000/index_en.html?batchId=1 (default 0)
+  const urlParams = new URLSearchParams(window.location.search);
+  const batchId = urlParams.get('batchId') || '0';
+  document.getElementById('batch-id-label').textContent = `Batch #${batchId}`;
+
+  function formatUnix(sec) {
+    if (sec === undefined || sec === null) return '-';
+    return new Date(Number(sec) * 1000).toLocaleString(LOCALE, {
+      year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+  }
+
+  // ===== System status =====
+  getJSON(`${API}/api/status`)
+    .then(data => {
+      document.getElementById('status-dot').outerHTML =
+        `<span class="badge badge-green">Connected</span>`;
+      const container = document.getElementById('status-content');
+      container.className = '';
+      container.innerHTML = `
+        <div class="kv-grid">
+          <div class="kv"><span class="label">Smart contract (Sepolia)</span><span class="value">${shorten(data.contractAddress)}</span></div>
+          <div class="kv"><span class="label">EDA-designated address</span><span class="value">${shorten(data.edaAddress)}</span></div>
+          <div class="kv"><span class="label">Total batches</span><span class="value">${data.totalBatches}</span></div>
+        </div>
+      `;
+    })
+    .catch(() => { document.getElementById('status-content').innerHTML = `<div class="loading">Could not connect to the server</div>`; });
+
+  // ===== Batch details =====
+  getJSON(`${API}/api/batch/${encodeURIComponent(batchId)}`)
+    .then(data => {
+      const badge = data.isApproved
+        ? `<span class="badge badge-green">Approved ✅</span>`
+        : `<span class="badge badge-red">Not approved</span>`;
+      const certificate = data.ipfsHash
+        ? `<a class="link" href="https://gateway.pinata.cloud/ipfs/${encodeURIComponent(data.ipfsHash)}" target="_blank" rel="noopener">View certificate</a>`
+        : `<span class="badge badge-gray">No certificate attached</span>`;
+      fill('batch-content', `
+        <div class="row"><span class="label">Product name</span><span class="value">${data.drugName}</span></div>
+        <div class="row"><span class="label">Manufacturer</span><span class="value">${shorten(data.manufacturer)}</span></div>
+        <div class="row"><span class="label">Manufacture date</span><span class="value">${formatUnix(data.manufactureTimestamp)}</span></div>
+        <div class="row"><span class="label">Approval status</span><span class="value">${badge}</span></div>
+        <div class="row"><span class="label">Quality certificate (IPFS)</span><span class="value">${certificate}</span></div>
+        <div class="row"><span class="label">End-of-life status</span><span class="value" id="waste-value"><span class="badge badge-gray">Loading...</span></span></div>
+        <div class="row"><span class="label">Regulatory status</span><span class="value" id="reg-value"><span class="badge badge-gray">Loading...</span></span></div>
+        <div class="row"><span class="label">Current custodian</span><span class="value" id="custodian-value">-</span></div>
+      `);
+      loadWasteStatus();
+      loadRegulatoryStatus();
+      loadTimeline();
+    })
+    .catch(err => {
+      const message = err.status === 404
+        ? `Batch ${batchId} does not exist`
+        : 'Could not load batch data';
+      fill('batch-content', `<div class="loading">${message}</div>`);
+      document.getElementById('timeline-content').innerHTML = '';
+    });
+
+  // ===== End-of-life (waste) status: read-only =====
+  const wasteLabels = [
+    { text: 'None', cls: 'badge-gray' },
+    { text: 'Expired', cls: 'badge-amber' },
+    { text: 'Disposed', cls: 'badge-red' }
+  ];
+  function loadWasteStatus() {
+    getJSON(`${API}/api/batch/${encodeURIComponent(batchId)}/waste-status`)
+      .then(data => {
+        const w = wasteLabels[data.statusCode] || { text: 'Unknown', cls: 'badge-gray' };
+        document.getElementById('waste-value').innerHTML = `<span class="badge ${w.cls}">${w.text}</span>`;
+      })
+      .catch(() => { document.getElementById('waste-value').innerHTML = `<span class="badge badge-gray">Unavailable</span>`; });
+  }
+
+  // ===== Regulatory status (v3): recall, quarantine, custodian =====
+  function loadRegulatoryStatus() {
+    getJSON(`${API}/api/batch/${encodeURIComponent(batchId)}/status`)
+      .then(s => {
+        let badges = '';
+        if (s.recalled) badges += `<span class="badge badge-red">Recalled</span> `;
+        if (s.quarantined) badges += `<span class="badge badge-amber">Quarantined</span> `;
+        if (!badges) badges = `<span class="badge badge-green">No restriction</span>`;
+        document.getElementById('reg-value').innerHTML = badges;
+        document.getElementById('custodian-value').textContent = s.custodian ? shorten(s.custodian) : '-';
+      })
+      .catch(() => { document.getElementById('reg-value').innerHTML = `<span class="badge badge-gray">Unavailable</span>`; });
+  }
+
+  // ===== Role-based actions (G12) =====
+  // The token lives in this variable only (no localStorage, no cookie); a page reload signs the user out.
+  let roleToken = null;
+  const ROLE_ACTIONS = {
+    EDA: [
+      { label: 'Approve batch', path: 'approve' },
+      { label: 'Declare expired', path: 'mark-expired' },
+      { label: 'Quarantine', path: 'quarantine' },
+      { label: 'Release quarantine', path: 'release', cls: 'secondary' },
+      { label: 'Recall', path: 'recall', cls: 'danger' }
+    ],
+    Manufacturer: [
+      { label: 'Ship batch', path: 'advance' },
+      { label: 'Record disposal', path: 'mark-disposed', cls: 'danger' },
+      { label: 'Attach certificate (IPFS hash)', path: 'document', askHash: 'ipfsHash', cls: 'secondary' },
+      { label: 'Attach disposal evidence (IPFS hash)', path: 'disposal-evidence', askHash: 'evidenceHash', cls: 'secondary' }
+    ],
+    Distributor: [
+      { label: 'Receive / deliver batch', path: 'advance' }
+    ]
+  };
+
+  async function authed(method, url, body) {
+    const r = await fetch(url, {
+      method, headers: Object.assign({ 'Authorization': 'Bearer ' + roleToken }, body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+    return data;
+  }
+
+  function setMsg(text, ok) {
+    const el = document.getElementById('role-msg');
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+    el.textContent = text;
+  }
+
+  function renderRole(role, address) {
+    document.getElementById('role-label').outerHTML = `<span id="role-label" class="badge badge-green">${role}${address ? ' · ' + shorten(address) : ''}</span>`;
+    document.getElementById('role-signin').style.display = 'none';
+    document.getElementById('role-token').style.display = 'none';
+    document.getElementById('role-signout').style.display = '';
+    const actions = ROLE_ACTIONS[role] || [];
+    document.getElementById('role-actions').innerHTML = `<div class="actions">${actions.map((a, i) =>
+      `<button class="btn ${a.cls || ''}" data-i="${i}">${a.label} (batch #${batchId})</button>`).join('')}</div>`;
+    document.querySelectorAll('#role-actions .btn').forEach(btn => btn.addEventListener('click', async () => {
+      const a = actions[Number(btn.dataset.i)];
+      let body;
+      if (a.askHash) {
+        const h = prompt(a.askHash === 'evidenceHash' ? 'IPFS hash of the disposal evidence' : 'IPFS hash of the certificate');
+        if (!h) return;
+        body = { [a.askHash]: h.trim() };
+      }
+      btn.disabled = true; setMsg('Sending transaction…', true);
+      try {
+        const res = await authed('POST', `${API}/api/batch/${encodeURIComponent(batchId)}/${a.path}`, body);
+        setMsg(`${res.message} · tx ${shorten(res.txHash)}`, true);
+        setTimeout(() => location.reload(), 1500);
+      } catch (e) {
+        setMsg(e.message, false);
+      } finally { btn.disabled = false; }
+    }));
+  }
+
+  document.getElementById('role-signin').addEventListener('click', async () => {
+    const value = document.getElementById('role-token').value.trim();
+    if (!value) return;
+    roleToken = value;
+    try {
+      const who = await authed('GET', `${API}/api/whoami`);
+      document.getElementById('role-token').value = '';
+      setMsg('', true);
+      renderRole(who.role, who.address);
+    } catch (e) {
+      roleToken = null;
+      setMsg('Sign-in failed: ' + e.message, false);
+    }
+  });
+  document.getElementById('role-signout').addEventListener('click', () => location.reload());
+
+  // ===== Batch lifecycle timeline =====
+  const allStages = ['Manufactured', 'Shipped', 'Received', 'Delivered'];
+
+  function loadTimeline() {
+    getJSON(`${API}/api/batch/${encodeURIComponent(batchId)}/timeline`)
+      .then(data => {
+        let html = '<div class="subhead">Lifecycle (on-chain stage history)</div><div class="timeline">';
+        allStages.forEach((stageName, idx) => {
+          const reached = data.find(d => d.stageIndex === idx);
+          html += `
+            <div class="timeline-step ${reached ? '' : 'pending'}">
+              <div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+              </div>
+              <div>
+                <div class="timeline-label">${stageName}</div>
+                ${reached ? `<div class="timeline-time">${formatUnix(reached.unixTime)}${reached.actor ? ' · by ' + shorten(reached.actor) : ''}</div>` : `<div class="timeline-time">Not yet reached</div>`}
+              </div>
+            </div>`;
+        });
+        html += '</div>';
+        document.getElementById('timeline-content').innerHTML = html;
+      })
+      .catch(() => { document.getElementById('timeline-content').innerHTML = `<div class="loading">Could not load the batch lifecycle</div>`; });
+  }
+
+  // ===== Sensor replay: show actual labelled anomalies, not the last 5 (mostly normal) readings =====
+  getJSON(`${API}/api/anomalies`)
+    .then(data => {
+      const total = data.length;
+      const anomalousReadings = data.filter(d => d.is_anomaly);
+      const anomalies = anomalousReadings.length;
+      const latest = anomalousReadings.slice(-5).reverse();
+
+      let rows = latest.length > 0
+        ? latest.map(d => `
+            <tr class="anomaly-row">
+              <td>${formatTime(d.timestamp)}</td>
+              <td>${d.temperature_celsius} °C</td>
+              <td>${d.humidity_percent}%</td>
+              <td><span class="badge badge-red">Anomaly</span></td>
+            </tr>`).join('')
+        : `<tr><td colspan="4" style="text-align:center; color:#a0aec0;">No anomalies recorded</td></tr>`;
+
+      fill('anomaly-content', `
+        <div class="section-caption">Historical replay of real cold-chain readings; labels are the dataset's ground truth (no live inference).</div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num">${total}</div><div class="caption">Total readings</div></div>
+          <div class="stat-box alert"><div class="num">${anomalies}</div><div class="caption">Labelled anomalies</div></div>
+        </div>
+        <div class="section-caption">Latest ${Math.min(5, anomalies)} labelled anomalies (of ${anomalies})</div>
+        <table>
+          <thead><tr><th>Time</th><th>Temperature</th><th>Humidity</th><th>Label</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `);
+    })
+    .catch(() => { fill('anomaly-content', `<div class="loading">Could not load sensor data</div>`); });
+
+  // ===== Demand forecast: held-out test window of real N02BE sales =====
+  const hasActual = d => d.actual !== undefined && d.actual !== null;
+
+  function renderForecastChart(data) {
+    const W = 640, H = 280;
+    const m = { top: 14, right: 14, bottom: 34, left: 42 };
+    const innerW = W - m.left - m.right;
+    const innerH = H - m.top - m.bottom;
+    const n = data.length;
+
+    const maxVal = Math.max(...data.map(d => Math.max(d.yhat_upper, hasActual(d) ? d.actual : 0)));
+    const step = Math.max(1, Math.ceil(maxVal / 25) * 5);
+    const yMax = step * 5;
+
+    const x = i => m.left + (n > 1 ? (i / (n - 1)) * innerW : innerW / 2);
+    const y = v => m.top + innerH - (v / yMax) * innerH;
+    const pt = (i, v) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+
+    let grid = '';
+    for (let t = 0; t <= 5; t++) {
+      const v = t * step;
+      const yy = y(v).toFixed(1);
+      grid += `<line x1="${m.left}" x2="${W - m.right}" y1="${yy}" y2="${yy}" stroke="#eceff3" stroke-width="1"/>` +
+              `<text x="${m.left - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#718096">${v}</text>`;
+    }
+
+    const labelIdx = [0, Math.floor((n - 1) / 2), n - 1];
+    const anchors = ['start', 'middle', 'end'];
+    const xLabels = labelIdx.map((idx, k) =>
+      `<text x="${x(idx).toFixed(1)}" y="${H - 10}" text-anchor="${anchors[k]}" font-size="11" fill="#718096">${data[idx].ds}</text>`
+    ).join('');
+
+    const upper = data.map((d, i) => pt(i, d.yhat_upper));
+    const lower = data.map((d, i) => pt(i, d.yhat_lower)).reverse();
+    const band = `<polygon points="${upper.concat(lower).join(' ')}" fill="rgba(30,126,66,0.14)"/>`;
+
+    const forecastLine = `<polyline points="${data.map((d, i) => pt(i, d.yhat)).join(' ')}" fill="none" stroke="#1e7e42" stroke-width="2" stroke-linejoin="round"/>`;
+
+    const actualPts = data.map((d, i) => ({ i, d })).filter(p => hasActual(p.d));
+    const actualLine = actualPts.length > 1
+      ? `<polyline points="${actualPts.map(p => pt(p.i, p.d.actual)).join(' ')}" fill="none" stroke="#16213e" stroke-width="1.75" stroke-linejoin="round"/>`
+      : '';
+    const dots = actualPts.map(p =>
+      `<circle cx="${x(p.i).toFixed(1)}" cy="${y(p.d.actual).toFixed(1)}" r="3" fill="#16213e"><title>${p.d.ds}: actual ${Math.round(p.d.actual)} · forecast ${Math.round(p.d.yhat)}</title></circle>`
+    ).join('');
+
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Actual versus forecast demand over the test window" style="display:block; max-width:100%; height:auto;">${grid}${band}${forecastLine}${actualLine}${dots}${xLabels}</svg>`;
+  }
+
+  getJSON(`${API}/api/demand-forecast`)
+    .then(data => {
+      const latest = data.slice(-6);
+      const firstDate = data[0].ds;
+      const lastDate = data[data.length - 1].ds;
+
+      const errors = data.filter(hasActual).map(d => Math.abs(d.actual - d.yhat));
+      const maeNote = errors.length > 0
+        ? `Mean absolute error (MAE) over the full test window ≈ ${(errors.reduce((a, b) => a + b, 0) / errors.length).toFixed(1)}`
+        : '';
+
+      const rows = latest.map(d => `
+        <tr>
+          <td style="white-space: nowrap;">${d.ds}</td>
+          <td>${hasActual(d) ? Math.round(d.actual) : '-'}</td>
+          <td>${Math.round(d.yhat)}</td>
+          <td style="white-space: nowrap;">${Math.round(d.yhat_lower)} – ${Math.round(d.yhat_upper)}</td>
+        </tr>`).join('');
+
+      const container = document.getElementById('forecast-content');
+      container.className = '';
+      container.innerHTML = `
+        <div class="section-caption">Real historical sales (ATC category N02BE): held-out test window (${data.length} days: ${firstDate} to ${lastDate}). Evaluation results, not a forward-looking forecast.</div>
+        <div class="forecast-layout">
+          <div>
+            <div class="legend">
+              <span><i class="lg lg-actual"></i>Actual demand</span>
+              <span><i class="lg lg-forecast"></i>Forecast (Prophet)</span>
+              <span><i class="lg lg-band"></i>80% uncertainty interval</span>
+            </div>
+            ${renderForecastChart(data)}
+            <div class="chart-note">${maeNote}</div>
+          </div>
+          <div>
+            <div class="table-title">Last ${latest.length} days of the window</div>
+            <table>
+              <thead><tr><th>Date</th><th>Actual</th><th>Forecast</th><th>80% interval</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    })
+    .catch(() => { document.getElementById('forecast-content').innerHTML = `<div class="loading">Could not load forecast data</div>`; });
+
+  // ===== Product catalog =====
+  getJSON(`${API}/api/drug-catalog`)
+    .then(data => {
+      let items = data.map(d => `
+        <div class="drug-item">
+          <div>
+            <div class="name">${d.name}</div>
+            <div class="meta">${d.composition ? titleCase(d.composition) + (d.strength ? ' ' + d.strength.toLowerCase() : '') + ' · ' : ''}${d.category} · ${d.manufacturer}</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="price">${d.price} INR</div>
+          </div>
+        </div>`).join('');
+      fill('catalog-content', `<div class="drug-list">${items}</div>`);
+    })
+    .catch(() => { fill('catalog-content', `<div class="loading">Could not load the product catalog</div>`); });
+
+  // ===== Product similarity =====
+  let recommendationsData = [];
+  getJSON(`${API}/api/recommendations`)
+    .then(data => {
+      recommendationsData = data;
+      const select = document.getElementById('drug-select');
+      select.innerHTML = data.map(d => `<option value="${d.drug_id}">${d.drug_name}</option>`).join('');
+      showRecommendation(data[0].drug_id);
+      select.addEventListener('change', (e) => showRecommendation(e.target.value));
+    })
+    .catch(() => { fill('recommendation-content', `<div class="loading">Could not load similarity data</div>`); });
+
+  function showRecommendation(drugId) {
+    const entry = recommendationsData.find(d => d.drug_id == drugId);
+    if (!entry) return;
+    const query = `
+      <div class="query-box"><b>Selected:</b> ${entry.drug_name}<br>
+        <span class="meta">${entry.composition ? titleCase(entry.composition) + ' ' + (entry.strength || '').toLowerCase() + ' · ' + formLabel(entry.form) + ' · ' : ''}${entry.price} INR</span>
+        ${entry.composition_incomplete ? `<br><span class="match match-0">⚠ The product name lists more strengths than the ingredients recorded in the source data, so no equivalence is claimed</span>` : ''}</div>`;
+    const rows = entry.recommended.length === 0
+      ? `<div class="loading">No alternative found</div>`
+      : entry.recommended.map(r => `
+      <div class="drug-item">
+        <div>
+          <div class="name">${r.name}</div>
+          <div class="meta">${r.composition ? titleCase(r.composition) + ' ' + (r.strength || '').toLowerCase() + ' · ' + formLabel(r.form) + ' · ' : ''}${r.manufacturer}</div>
+          ${r.match_level !== undefined ? `<span class="match match-${r.match_level}">${r.match_label}</span>` : ''}
+        </div>
+        <div style="text-align: right;">
+          <div class="price">${r.price} INR</div>
+          ${r.match_level === 3 && entry.price > 0 ? `<div class="meta">${r.price < entry.price ? '−' + Math.round(100 * (entry.price - r.price) / entry.price) + '% vs selected' : (r.price > entry.price ? '+' + Math.round(100 * (r.price - entry.price) / entry.price) + '% vs selected' : 'same price')}</div>` : ''}
+        </div>
+      </div>`).join('');
+    fill('recommendation-content', query + `<div class="drug-list">${rows}</div>`);
+  }
+
+  function titleCase(s) {
+    return String(s).toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\+/g, ' + ');
+  }
+  function formLabel(f) {
+    if (!f) return '';
+    const [base, rel] = String(f).split('|');
+    return base.charAt(0) + base.slice(1).toLowerCase() + (rel ? ' (modified release)' : '');
+  }
+
+  function shorten(address) {
+    if (!address) return '-';
+    return address.slice(0, 6) + '...' + address.slice(-4);
+  }
+  function formatTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleString(LOCALE, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+</script>
+
+</body>
+</html>

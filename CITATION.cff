@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the accompanying article."
+title: "Digital Transformation of Pharmaceutical Supply Chains: Implementation and Empirical Evaluation of a Governance-Aware AI–Blockchain–IoT Framework (code and results)"
+version: 1.0.0
+date-released: 2026-12-11
+license: MIT
+authors:
+  - family-names: Moussa
+    given-names: Aya M.
+  - family-names: Saleh
+    given-names: Samir Aboul Fotouh
+  - family-names: El Tayeb
+    given-names: Sahar Hassan
+  - family-names: Mostafa
+    given-names: Aya M.

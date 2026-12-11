@@ -1,0 +1,478 @@
+{
+  "network": "Sepolia Testnet",
+  "contractAddress": "0xaB9cFDBff1c309fB66b65943e3D9523D626522Db",
+  "totalBatches": 20,
+  "totalTransactions": 60,
+  "operations": {
+    "createBatch": {
+      "operation": "createBatch",
+      "count": 20,
+      "gasUsed": {
+        "mean": 175626,
+        "median": 175628,
+        "stdDev": 9,
+        "p95": 175640
+      },
+      "confirmationTimeMs": {
+        "mean": 11696,
+        "median": 11737,
+        "stdDev": 1350,
+        "p95": 12868
+      }
+    },
+    "approveBatch": {
+      "operation": "approveBatch",
+      "count": 20,
+      "gasUsed": {
+        "mean": 49526,
+        "median": 49526,
+        "stdDev": 0,
+        "p95": 49526
+      },
+      "confirmationTimeMs": {
+        "mean": 16541,
+        "median": 12614,
+        "stdDev": 6089,
+        "p95": 24244
+      }
+    },
+    "advanceStage": {
+      "operation": "advanceStage",
+      "count": 20,
+      "gasUsed": {
+        "mean": 98516,
+        "median": 98516,
+        "stdDev": 0,
+        "p95": 98516
+      },
+      "confirmationTimeMs": {
+        "mean": 15833,
+        "median": 12836,
+        "stdDev": 6755,
+        "p95": 24459
+      }
+    }
+  },
+  "details": [
+    {
+      "operation": "createBatch",
+      "drugName": "Amoxicillin_01",
+      "batchId": 1,
+      "gasUsed": "175640",
+      "confirmationTimeMs": 6552
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Amoxicillin_01",
+      "batchId": 1,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 12023
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Amoxicillin_01",
+      "batchId": 1,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12919
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Ibuprofen_01",
+      "batchId": 2,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 11163
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Ibuprofen_01",
+      "batchId": 2,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 11738
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Ibuprofen_01",
+      "batchId": 2,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 23885
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Cetirizine_01",
+      "batchId": 3,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 12805
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Cetirizine_01",
+      "batchId": 3,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 11112
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Cetirizine_01",
+      "batchId": 3,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 24459
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Metformin_01",
+      "batchId": 4,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 12537
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Metformin_01",
+      "batchId": 4,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 11126
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Metformin_01",
+      "batchId": 4,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12915
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Omeprazole_01",
+      "batchId": 5,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 11717
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Omeprazole_01",
+      "batchId": 5,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 12340
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Omeprazole_01",
+      "batchId": 5,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 11101
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Amoxicillin_02",
+      "batchId": 6,
+      "gasUsed": "175640",
+      "confirmationTimeMs": 11753
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Amoxicillin_02",
+      "batchId": 6,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 12350
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Amoxicillin_02",
+      "batchId": 6,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 36594
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Ibuprofen_02",
+      "batchId": 7,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 11678
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Ibuprofen_02",
+      "batchId": 7,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 23233
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Ibuprofen_02",
+      "batchId": 7,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12274
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Cetirizine_02",
+      "batchId": 8,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 12898
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Cetirizine_02",
+      "batchId": 8,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 10571
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Cetirizine_02",
+      "batchId": 8,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12970
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Metformin_02",
+      "batchId": 9,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 11292
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Metformin_02",
+      "batchId": 9,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 24949
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Metformin_02",
+      "batchId": 9,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 11775
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Omeprazole_02",
+      "batchId": 10,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 11747
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Omeprazole_02",
+      "batchId": 10,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 23220
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Omeprazole_02",
+      "batchId": 10,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12261
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Amoxicillin_03",
+      "batchId": 11,
+      "gasUsed": "175640",
+      "confirmationTimeMs": 12486
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Amoxicillin_03",
+      "batchId": 11,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 24244
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Amoxicillin_03",
+      "batchId": 11,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 11026
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Ibuprofen_03",
+      "batchId": 12,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 12848
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Ibuprofen_03",
+      "batchId": 12,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 23267
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Ibuprofen_03",
+      "batchId": 12,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12484
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Cetirizine_03",
+      "batchId": 13,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 11628
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Cetirizine_03",
+      "batchId": 13,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 11780
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Cetirizine_03",
+      "batchId": 13,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12844
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Metformin_03",
+      "batchId": 14,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 11087
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Metformin_03",
+      "batchId": 14,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 12878
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Metformin_03",
+      "batchId": 14,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 23269
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Omeprazole_03",
+      "batchId": 15,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 11713
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Omeprazole_03",
+      "batchId": 15,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 12997
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Omeprazole_03",
+      "batchId": 15,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 23179
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Amoxicillin_04",
+      "batchId": 16,
+      "gasUsed": "175640",
+      "confirmationTimeMs": 11726
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Amoxicillin_04",
+      "batchId": 16,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 23980
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Amoxicillin_04",
+      "batchId": 16,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12828
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Ibuprofen_04",
+      "batchId": 17,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 11826
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Ibuprofen_04",
+      "batchId": 17,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 11232
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Ibuprofen_04",
+      "batchId": 17,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12319
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Cetirizine_04",
+      "batchId": 18,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 12348
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Cetirizine_04",
+      "batchId": 18,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 23255
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Cetirizine_04",
+      "batchId": 18,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12299
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Metformin_04",
+      "batchId": 19,
+      "gasUsed": "175616",
+      "confirmationTimeMs": 12868
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Metformin_04",
+      "batchId": 19,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 10616
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Metformin_04",
+      "batchId": 19,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12913
+    },
+    {
+      "operation": "createBatch",
+      "drugName": "Omeprazole_04",
+      "batchId": 20,
+      "gasUsed": "175628",
+      "confirmationTimeMs": 11246
+    },
+    {
+      "operation": "approveBatch",
+      "drugName": "Omeprazole_04",
+      "batchId": 20,
+      "gasUsed": "49526",
+      "confirmationTimeMs": 23914
+    },
+    {
+      "operation": "advanceStage",
+      "drugName": "Omeprazole_04",
+      "batchId": 20,
+      "gasUsed": "98516",
+      "confirmationTimeMs": 12336
+    }
+  ]
+}

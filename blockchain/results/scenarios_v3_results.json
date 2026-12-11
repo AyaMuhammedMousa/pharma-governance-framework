@@ -1,0 +1,369 @@
+{
+  "contract": "DrugTraceability v3",
+  "contractAddress": "0x4A11099EbAb8e4a1A90C714f160C124894623FDD",
+  "chainId": 11155111,
+  "generatedAt": "2026-12-10T13:18:51.731Z",
+  "wallets": {
+    "EDA": "0x1A73ceC56d6E2dF0d65FcEa94217dcad8d8439Bc",
+    "Manufacturer": "0xB6bc685287fbF60d6878bb3140601f113860fb33",
+    "Distributor": "0x63152BcCF8C01367EE45C3bcf82bE5DD2873A45a",
+    "Outsider": "0x50388D04f3532bF0b7c6f01601a003bf54caC811"
+  },
+  "steps": [
+    {
+      "scenario": "S1",
+      "label": "Create batch #25 (Ibuprofen 400mg)",
+      "role": "Manufacturer",
+      "txHash": "0x710a274146a4a5c214a42687f51c50bafe677864517566330d719834d5254b36",
+      "blockNumber": 12309172,
+      "gasUsed": "813349"
+    },
+    {
+      "scenario": "S1",
+      "label": "Approve batch",
+      "role": "EDA",
+      "txHash": "0xa657c7cea1fd2c9367a145deda29e6e8842f774c3b06beab8013717ca6136a67",
+      "blockNumber": 12309173,
+      "gasUsed": "132018"
+    },
+    {
+      "scenario": "S1",
+      "label": "Ship (Manufactured → Shipped)",
+      "role": "Manufacturer",
+      "txHash": "0x7b7c877b02b8ac6b9e8b2859bbeba3ace97af8fefde4064ab6ba33a9ee0fd318",
+      "blockNumber": 12309174,
+      "gasUsed": "376066"
+    },
+    {
+      "scenario": "S1",
+      "label": "Receive (Shipped → Received)",
+      "role": "Distributor",
+      "txHash": "0x720b9c3d8186b412f5f6a3a2cecc3f7d9ec83a4b5fe10708c45b48a239aec9ea",
+      "blockNumber": 12309175,
+      "gasUsed": "388225"
+    },
+    {
+      "scenario": "S1",
+      "label": "Quarantine batch",
+      "role": "EDA",
+      "txHash": "0x93784a1f37772be5db8d29c7768ee86d3b9603f106ba49bb62ce3c2c2b1c9052",
+      "blockNumber": 12309176,
+      "gasUsed": "132634"
+    },
+    {
+      "scenario": "S1",
+      "label": "Release quarantine",
+      "role": "EDA",
+      "txHash": "0x7fafe06abcfbab8afbe69e3c00ab92a3a166583ecec523fd5fe87d51492712d4",
+      "blockNumber": 12309178,
+      "gasUsed": "26000"
+    },
+    {
+      "scenario": "S1",
+      "label": "Deliver (Received → Delivered)",
+      "role": "Distributor",
+      "txHash": "0xb051d2bb7996c288af4206032a4706cfd64bc910190744143d0e8b8fce2cccbb",
+      "blockNumber": 12309179,
+      "gasUsed": "280207"
+    },
+    {
+      "scenario": "S3",
+      "label": "Create batch #26 (Paracetamol 500mg)",
+      "role": "Manufacturer",
+      "txHash": "0xdf0da6ad16c5750f07a07d492e8424daea069cd173e0612e47654ddd6c9f0524",
+      "blockNumber": 12309180,
+      "gasUsed": "813373"
+    },
+    {
+      "scenario": "S3",
+      "label": "Approve batch",
+      "role": "EDA",
+      "txHash": "0xb1a0b9af25dd3c117633b2e40e6ffcae4fd093167906a4a73806deb2bfcbdd21",
+      "blockNumber": 12309181,
+      "gasUsed": "132018"
+    },
+    {
+      "scenario": "S3",
+      "label": "Declare expired",
+      "role": "EDA",
+      "txHash": "0xb2e9a759cacf89bff737230249074bf0eee232de9805dd091df1f5617e7833de",
+      "blockNumber": 12309182,
+      "gasUsed": "130939"
+    },
+    {
+      "scenario": "S3",
+      "label": "Record disposal",
+      "role": "Manufacturer",
+      "txHash": "0x3e1b28b5188d4d33a1bddcf088cf3df31f237b7a6851a165701137b1bff8816a",
+      "blockNumber": 12309183,
+      "gasUsed": "35520"
+    },
+    {
+      "scenario": "S3",
+      "label": "Recall batch",
+      "role": "EDA",
+      "txHash": "0x179c8079668efd2d590d4e2ab136f4aef4790fa682c440d5309cff324a2ba7d4",
+      "blockNumber": 12309184,
+      "gasUsed": "130446"
+    }
+  ],
+  "probes": [
+    {
+      "scenario": "S1",
+      "label": "Create batch without manufacturer role",
+      "callerRole": "Outsider",
+      "function": "createBatch",
+      "args": [
+        "Ibuprofen 400mg"
+      ],
+      "rejected": true,
+      "reason": "المصنع غير معتمد من هيئة الدواء"
+    },
+    {
+      "scenario": "S1",
+      "label": "Create batch as distributor",
+      "callerRole": "Distributor",
+      "function": "createBatch",
+      "args": [
+        "Ibuprofen 400mg"
+      ],
+      "rejected": true,
+      "reason": "المصنع غير معتمد من هيئة الدواء"
+    },
+    {
+      "scenario": "S1",
+      "label": "Ship before EDA approval",
+      "callerRole": "Manufacturer",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "الدفعة غير معتمدة من هيئة الدواء"
+    },
+    {
+      "scenario": "S1",
+      "label": "Approve batch as manufacturer",
+      "callerRole": "Manufacturer",
+      "function": "approveBatch",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "فقط هيئة الدواء المصرية مخولة بهذا الإجراء"
+    },
+    {
+      "scenario": "S1",
+      "label": "Ship as distributor",
+      "callerRole": "Distributor",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "فقط المصنع المعتمد صاحب الدفعة يمكنه شحنها"
+    },
+    {
+      "scenario": "S1",
+      "label": "Ship as EDA",
+      "callerRole": "EDA",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "فقط المصنع المعتمد صاحب الدفعة يمكنه شحنها"
+    },
+    {
+      "scenario": "S1",
+      "label": "Attach certificate as distributor",
+      "callerRole": "Distributor",
+      "function": "storeDocumentHash",
+      "args": [
+        "25",
+        "bafkreiprobe"
+      ],
+      "rejected": true,
+      "reason": "فقط المصنع المعتمد صاحب الدفعة مخول بهذا الإجراء"
+    },
+    {
+      "scenario": "S1",
+      "label": "Receive as manufacturer",
+      "callerRole": "Manufacturer",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "فقط موزع معتمد يمكنه تسجيل الاستلام"
+    },
+    {
+      "scenario": "S1",
+      "label": "Receive as outsider",
+      "callerRole": "Outsider",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "فقط موزع معتمد يمكنه تسجيل الاستلام"
+    },
+    {
+      "scenario": "S1",
+      "label": "Quarantine as distributor",
+      "callerRole": "Distributor",
+      "function": "quarantineBatch",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "فقط هيئة الدواء المصرية مخولة بهذا الإجراء"
+    },
+    {
+      "scenario": "S1",
+      "label": "Deliver while quarantined",
+      "callerRole": "Distributor",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "الدفعة تحت الحجر"
+    },
+    {
+      "scenario": "S1",
+      "label": "Advance beyond Delivered",
+      "callerRole": "Distributor",
+      "function": "advanceStage",
+      "args": [
+        "25"
+      ],
+      "rejected": true,
+      "reason": "الدفعة وصلت بالفعل للمرحلة النهائية"
+    },
+    {
+      "scenario": "S3",
+      "label": "Declare expired as manufacturer",
+      "callerRole": "Manufacturer",
+      "function": "markExpired",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "فقط هيئة الدواء المصرية مخولة بهذا الإجراء"
+    },
+    {
+      "scenario": "S3",
+      "label": "Dispose before expiry",
+      "callerRole": "Manufacturer",
+      "function": "markDisposed",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "يجب أن تكون الدفعة منتهية الصلاحية أولاً قبل الإتلاف"
+    },
+    {
+      "scenario": "S3",
+      "label": "Ship an expired batch",
+      "callerRole": "Manufacturer",
+      "function": "advanceStage",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "لا يمكن نقل دفعة منتهية الصلاحية أو تم إتلافها"
+    },
+    {
+      "scenario": "S3",
+      "label": "Record disposal as EDA",
+      "callerRole": "EDA",
+      "function": "markDisposed",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "فقط المصنع المعتمد صاحب الدفعة مخول بهذا الإجراء"
+    },
+    {
+      "scenario": "S3",
+      "label": "Record disposal as distributor",
+      "callerRole": "Distributor",
+      "function": "markDisposed",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "فقط المصنع المعتمد صاحب الدفعة مخول بهذا الإجراء"
+    },
+    {
+      "scenario": "S3",
+      "label": "Attach disposal evidence before disposal",
+      "callerRole": "Manufacturer",
+      "function": "attachDisposalEvidence",
+      "args": [
+        "26",
+        "bafkreiprobe"
+      ],
+      "rejected": true,
+      "reason": "لم يتم تسجيل إتلاف الدفعة بعد"
+    },
+    {
+      "scenario": "S3",
+      "label": "Recall as manufacturer",
+      "callerRole": "Manufacturer",
+      "function": "recallBatch",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "فقط هيئة الدواء المصرية مخولة بهذا الإجراء"
+    },
+    {
+      "scenario": "S3",
+      "label": "Re-approve a recalled batch",
+      "callerRole": "EDA",
+      "function": "approveBatch",
+      "args": [
+        "26"
+      ],
+      "rejected": true,
+      "reason": "لا يمكن اعتماد دفعة مسحوبة"
+    }
+  ],
+  "probeSummary": {
+    "total": 20,
+    "rejectedAsExpected": 20
+  },
+  "batches": {
+    "S1": {
+      "batchId": 25,
+      "final": {
+        "stage": 3,
+        "waste": 0,
+        "approved": true,
+        "recalled": false,
+        "quarantined": false,
+        "custodian": "0x63152BcCF8C01367EE45C3bcf82bE5DD2873A45a"
+      },
+      "stageActors": [
+        "0xB6bc685287fbF60d6878bb3140601f113860fb33",
+        "0xB6bc685287fbF60d6878bb3140601f113860fb33",
+        "0x63152BcCF8C01367EE45C3bcf82bE5DD2873A45a",
+        "0x63152BcCF8C01367EE45C3bcf82bE5DD2873A45a"
+      ]
+    },
+    "S3": {
+      "batchId": 26,
+      "final": {
+        "stage": 0,
+        "waste": 2,
+        "approved": true,
+        "recalled": true,
+        "quarantined": false,
+        "custodian": "0x0000000000000000000000000000000000000000"
+      },
+      "disposalEvidence": ""
+    }
+  }
+}

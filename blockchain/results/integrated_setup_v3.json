@@ -1,0 +1,47 @@
+{
+  "contractAddress": "0x4A11099EbAb8e4a1A90C714f160C124894623FDD",
+  "chainId": 11155111,
+  "batchId": 27,
+  "generatedAt": "2026-12-10T22:38:52.447Z",
+  "wallets": {
+    "EDA": "0x1A73ceC56d6E2dF0d65FcEa94217dcad8d8439Bc",
+    "Manufacturer": "0xB6bc685287fbF60d6878bb3140601f113860fb33",
+    "Distributor": "0x63152BcCF8C01367EE45C3bcf82bE5DD2873A45a"
+  },
+  "steps": [
+    {
+      "label": "Create batch #27 (vaccine lot)",
+      "role": "Manufacturer",
+      "txHash": "0x8594065232db0d0b7bda1a7caa0203153f1ed18fc37fd148727c43bde3327663",
+      "blockNumber": 12311782,
+      "gasUsed": "813541"
+    },
+    {
+      "label": "Approve batch",
+      "role": "EDA",
+      "txHash": "0xb0d9c1f5aa48f234149f876d075ae6f285e3fd5f9691d30865d6df366b99056e",
+      "blockNumber": 12311783,
+      "gasUsed": "132018"
+    },
+    {
+      "label": "Ship (Manufactured → Shipped)",
+      "role": "Manufacturer",
+      "txHash": "0xd84103ba1012513e2a6bd6b69f8a5b3a7d27bb30456f0dbf51ac86b3a27a9491",
+      "blockNumber": 12311784,
+      "gasUsed": "376066"
+    },
+    {
+      "label": "Receive (Shipped → Received)",
+      "role": "Distributor",
+      "txHash": "0x2bd869a79f2da3b2715b826977c78674766eacc4763e5359a8b87a195d190b05",
+      "blockNumber": 12311785,
+      "gasUsed": "388225"
+    }
+  ],
+  "stateAfterSetup": {
+    "stage": 2,
+    "approved": true,
+    "quarantined": false,
+    "custodian": "0x63152BcCF8C01367EE45C3bcf82bE5DD2873A45a"
+  }
+}
