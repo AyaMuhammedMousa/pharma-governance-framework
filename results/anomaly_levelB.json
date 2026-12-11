@@ -1,0 +1,481 @@
+{
+  "random_split_70_30": {
+    "RandomForest": {
+      "balanced_accuracy": 0.8494,
+      "precision": 0.9991,
+      "recall": 0.699,
+      "f1": 0.8225,
+      "fpr": 0.0002,
+      "prevalence": 0.1906,
+      "roc_auc": 0.8746,
+      "pr_auc": 0.8176
+    },
+    "LogisticRegression": {
+      "balanced_accuracy": 0.8276,
+      "precision": 0.8238,
+      "recall": 0.6898,
+      "f1": 0.7509,
+      "fpr": 0.0347,
+      "prevalence": 0.1906,
+      "roc_auc": 0.8477,
+      "pr_auc": 0.7644
+    },
+    "GradientBoosting": {
+      "balanced_accuracy": 0.8491,
+      "precision": 0.9871,
+      "recall": 0.7003,
+      "f1": 0.8193,
+      "fpr": 0.0022,
+      "prevalence": 0.1906,
+      "roc_auc": 0.8721,
+      "pr_auc": 0.816
+    },
+    "IsolationForest": {
+      "balanced_accuracy": 0.6297,
+      "precision": 0.4047,
+      "recall": 0.3967,
+      "f1": 0.4007,
+      "fpr": 0.1374,
+      "prevalence": 0.1906,
+      "roc_auc": 0.7387,
+      "pr_auc": 0.358
+    },
+    "Rule_temp_outside_2_8C": {
+      "balanced_accuracy": 0.448,
+      "precision": 0.0511,
+      "recall": 0.0308,
+      "f1": 0.0384,
+      "fpr": 0.1348,
+      "prevalence": 0.1906
+    }
+  },
+  "batch_grouped_5fold": {
+    "mean_sd": {
+      "RandomForest": {
+        "balanced_accuracy": {
+          "mean": 0.858,
+          "sd": 0.0226
+        },
+        "precision": {
+          "mean": 0.9976,
+          "sd": 0.0031
+        },
+        "recall": {
+          "mean": 0.7165,
+          "sd": 0.0452
+        },
+        "f1": {
+          "mean": 0.8333,
+          "sd": 0.0314
+        },
+        "fpr": {
+          "mean": 0.0004,
+          "sd": 0.0006
+        },
+        "roc_auc": {
+          "mean": 0.8808,
+          "sd": 0.0242
+        },
+        "pr_auc": {
+          "mean": 0.8257,
+          "sd": 0.045
+        }
+      },
+      "LogisticRegression": {
+        "balanced_accuracy": {
+          "mean": 0.8329,
+          "sd": 0.0193
+        },
+        "precision": {
+          "mean": 0.8101,
+          "sd": 0.0219
+        },
+        "recall": {
+          "mean": 0.7047,
+          "sd": 0.0434
+        },
+        "f1": {
+          "mean": 0.7535,
+          "sd": 0.033
+        },
+        "fpr": {
+          "mean": 0.0388,
+          "sd": 0.0063
+        },
+        "roc_auc": {
+          "mean": 0.8533,
+          "sd": 0.0211
+        },
+        "pr_auc": {
+          "mean": 0.7631,
+          "sd": 0.0364
+        }
+      },
+      "GradientBoosting": {
+        "balanced_accuracy": {
+          "mean": 0.8574,
+          "sd": 0.0224
+        },
+        "precision": {
+          "mean": 0.9896,
+          "sd": 0.0101
+        },
+        "recall": {
+          "mean": 0.7167,
+          "sd": 0.0454
+        },
+        "f1": {
+          "mean": 0.8305,
+          "sd": 0.0308
+        },
+        "fpr": {
+          "mean": 0.0019,
+          "sd": 0.0018
+        },
+        "roc_auc": {
+          "mean": 0.8786,
+          "sd": 0.0223
+        },
+        "pr_auc": {
+          "mean": 0.8254,
+          "sd": 0.0429
+        }
+      },
+      "IsolationForest": {
+        "balanced_accuracy": {
+          "mean": 0.6466,
+          "sd": 0.1083
+        },
+        "precision": {
+          "mean": 0.396,
+          "sd": 0.1256
+        },
+        "recall": {
+          "mean": 0.4313,
+          "sd": 0.2191
+        },
+        "f1": {
+          "mean": 0.4083,
+          "sd": 0.1711
+        },
+        "fpr": {
+          "mean": 0.138,
+          "sd": 0.0047
+        },
+        "roc_auc": {
+          "mean": 0.7515,
+          "sd": 0.021
+        },
+        "pr_auc": {
+          "mean": 0.3733,
+          "sd": 0.0308
+        }
+      },
+      "Rule_temp_outside_2_8C": {
+        "balanced_accuracy": {
+          "mean": 0.4523,
+          "sd": 0.0118
+        },
+        "precision": {
+          "mean": 0.0603,
+          "sd": 0.0273
+        },
+        "recall": {
+          "mean": 0.0399,
+          "sd": 0.0215
+        },
+        "f1": {
+          "mean": 0.0479,
+          "sd": 0.024
+        },
+        "fpr": {
+          "mean": 0.1352,
+          "sd": 0.0048
+        }
+      }
+    },
+    "folds": [
+      {
+        "RandomForest": {
+          "balanced_accuracy": 0.8619,
+          "precision": 1.0,
+          "recall": 0.7239,
+          "f1": 0.8398,
+          "fpr": 0.0,
+          "prevalence": 0.1898,
+          "roc_auc": 0.8929,
+          "pr_auc": 0.8408
+        },
+        "LogisticRegression": {
+          "balanced_accuracy": 0.8286,
+          "precision": 0.7891,
+          "recall": 0.7012,
+          "f1": 0.7426,
+          "fpr": 0.0439,
+          "prevalence": 0.1898,
+          "roc_auc": 0.8531,
+          "pr_auc": 0.7715
+        },
+        "GradientBoosting": {
+          "balanced_accuracy": 0.8619,
+          "precision": 1.0,
+          "recall": 0.7239,
+          "f1": 0.8398,
+          "fpr": 0.0,
+          "prevalence": 0.1898,
+          "roc_auc": 0.8888,
+          "pr_auc": 0.8387
+        },
+        "IsolationForest": {
+          "balanced_accuracy": 0.6712,
+          "precision": 0.4493,
+          "recall": 0.4803,
+          "f1": 0.4643,
+          "fpr": 0.1379,
+          "prevalence": 0.1898,
+          "roc_auc": 0.7599,
+          "pr_auc": 0.3758
+        },
+        "Rule_temp_outside_2_8C": {
+          "balanced_accuracy": 0.451,
+          "precision": 0.0609,
+          "recall": 0.0375,
+          "f1": 0.0464,
+          "fpr": 0.1354,
+          "prevalence": 0.1898
+        },
+        "fold": 1,
+        "test_batches": 6
+      },
+      {
+        "RandomForest": {
+          "balanced_accuracy": 0.8201,
+          "precision": 0.9981,
+          "recall": 0.6404,
+          "f1": 0.7802,
+          "fpr": 0.0002,
+          "prevalence": 0.1513,
+          "roc_auc": 0.8382,
+          "pr_auc": 0.7482
+        },
+        "LogisticRegression": {
+          "balanced_accuracy": 0.8039,
+          "precision": 0.7908,
+          "recall": 0.6379,
+          "f1": 0.7062,
+          "fpr": 0.0301,
+          "prevalence": 0.1513,
+          "roc_auc": 0.8231,
+          "pr_auc": 0.7088
+        },
+        "GradientBoosting": {
+          "balanced_accuracy": 0.8199,
+          "precision": 0.9943,
+          "recall": 0.6404,
+          "f1": 0.779,
+          "fpr": 0.0007,
+          "prevalence": 0.1513,
+          "roc_auc": 0.8397,
+          "pr_auc": 0.7523
+        },
+        "IsolationForest": {
+          "balanced_accuracy": 0.6031,
+          "precision": 0.3142,
+          "recall": 0.3374,
+          "f1": 0.3254,
+          "fpr": 0.1313,
+          "prevalence": 0.1513,
+          "roc_auc": 0.7147,
+          "pr_auc": 0.3222
+        },
+        "Rule_temp_outside_2_8C": {
+          "balanced_accuracy": 0.4679,
+          "precision": 0.0818,
+          "recall": 0.064,
+          "f1": 0.0718,
+          "fpr": 0.1282,
+          "prevalence": 0.1513
+        },
+        "fold": 2,
+        "test_batches": 6
+      },
+      {
+        "RandomForest": {
+          "balanced_accuracy": 0.8665,
+          "precision": 0.9922,
+          "recall": 0.7344,
+          "f1": 0.844,
+          "fpr": 0.0014,
+          "prevalence": 0.1911,
+          "roc_auc": 0.8869,
+          "pr_auc": 0.8369
+        },
+        "LogisticRegression": {
+          "balanced_accuracy": 0.8406,
+          "precision": 0.8294,
+          "recall": 0.7161,
+          "f1": 0.7686,
+          "fpr": 0.0348,
+          "prevalence": 0.1911,
+          "roc_auc": 0.8763,
+          "pr_auc": 0.8098
+        },
+        "GradientBoosting": {
+          "balanced_accuracy": 0.8648,
+          "precision": 0.9732,
+          "recall": 0.7344,
+          "f1": 0.8371,
+          "fpr": 0.0048,
+          "prevalence": 0.1911,
+          "roc_auc": 0.8847,
+          "pr_auc": 0.8356
+        },
+        "IsolationForest": {
+          "balanced_accuracy": 0.794,
+          "precision": 0.5451,
+          "recall": 0.7324,
+          "f1": 0.6251,
+          "fpr": 0.1444,
+          "prevalence": 0.1911,
+          "roc_auc": 0.7545,
+          "pr_auc": 0.3927
+        },
+        "Rule_temp_outside_2_8C": {
+          "balanced_accuracy": 0.4553,
+          "precision": 0.0799,
+          "recall": 0.052,
+          "f1": 0.063,
+          "fpr": 0.1415,
+          "prevalence": 0.1911
+        },
+        "fold": 3,
+        "test_batches": 7
+      },
+      {
+        "RandomForest": {
+          "balanced_accuracy": 0.8804,
+          "precision": 0.9989,
+          "recall": 0.761,
+          "f1": 0.8638,
+          "fpr": 0.0003,
+          "prevalence": 0.2327,
+          "roc_auc": 0.8981,
+          "pr_auc": 0.8662
+        },
+        "LogisticRegression": {
+          "balanced_accuracy": 0.8568,
+          "precision": 0.8367,
+          "recall": 0.7585,
+          "f1": 0.7957,
+          "fpr": 0.0449,
+          "prevalence": 0.2327,
+          "roc_auc": 0.8695,
+          "pr_auc": 0.7562
+        },
+        "GradientBoosting": {
+          "balanced_accuracy": 0.88,
+          "precision": 0.9925,
+          "recall": 0.7618,
+          "f1": 0.862,
+          "fpr": 0.0018,
+          "prevalence": 0.2327,
+          "roc_auc": 0.8964,
+          "pr_auc": 0.8663
+        },
+        "IsolationForest": {
+          "balanced_accuracy": 0.4974,
+          "precision": 0.2259,
+          "recall": 0.134,
+          "f1": 0.1682,
+          "fpr": 0.1392,
+          "prevalence": 0.2327,
+          "roc_auc": 0.7624,
+          "pr_auc": 0.4017
+        },
+        "Rule_temp_outside_2_8C": {
+          "balanced_accuracy": 0.4348,
+          "precision": 0.0144,
+          "recall": 0.0066,
+          "f1": 0.0091,
+          "fpr": 0.1369,
+          "prevalence": 0.2327
+        },
+        "fold": 4,
+        "test_batches": 5
+      },
+      {
+        "RandomForest": {
+          "balanced_accuracy": 0.8613,
+          "precision": 0.9986,
+          "recall": 0.7228,
+          "f1": 0.8386,
+          "fpr": 0.0002,
+          "prevalence": 0.1894,
+          "roc_auc": 0.8877,
+          "pr_auc": 0.8365
+        },
+        "LogisticRegression": {
+          "balanced_accuracy": 0.8348,
+          "precision": 0.8047,
+          "recall": 0.7099,
+          "f1": 0.7543,
+          "fpr": 0.0402,
+          "prevalence": 0.1894,
+          "roc_auc": 0.8446,
+          "pr_auc": 0.7693
+        },
+        "GradientBoosting": {
+          "balanced_accuracy": 0.8603,
+          "precision": 0.9878,
+          "recall": 0.7228,
+          "f1": 0.8348,
+          "fpr": 0.0021,
+          "prevalence": 0.1894,
+          "roc_auc": 0.8834,
+          "pr_auc": 0.834
+        },
+        "IsolationForest": {
+          "balanced_accuracy": 0.6675,
+          "precision": 0.4454,
+          "recall": 0.4723,
+          "f1": 0.4584,
+          "fpr": 0.1374,
+          "prevalence": 0.1894,
+          "roc_auc": 0.7661,
+          "pr_auc": 0.3743
+        },
+        "Rule_temp_outside_2_8C": {
+          "balanced_accuracy": 0.4527,
+          "precision": 0.0645,
+          "recall": 0.0396,
+          "f1": 0.0491,
+          "fpr": 0.1341,
+          "prevalence": 0.1894
+        },
+        "fold": 5,
+        "test_batches": 6
+      }
+    ]
+  },
+  "label_diagnostics": {
+    "label_definition": "is_anomaly = out_of_bound_temperature_hours > 0 (prepare_vaccine_sensor_data.py)",
+    "label_is_cumulative_state": {
+      "batches_where_counter_never_decreases": 0.8,
+      "batches_where_label_never_returns_to_normal": 0.933
+    },
+    "thermal_shipper_temp_mean": {
+      "label_0": -67.7,
+      "label_1": 4.2
+    },
+    "room_temp_mean (model feature)": {
+      "label_0": -0.9,
+      "label_1": 7.6
+    },
+    "room_humidity_mean (model feature)": {
+      "label_0": 92.6,
+      "label_1": 88.4
+    },
+    "share_of_label_1_readings_with_room_temp_in_2_8C": 0.962,
+    "n_batches": 30
+  }
+}

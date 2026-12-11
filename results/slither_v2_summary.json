@@ -1,0 +1,141 @@
+{
+  "tool": "Slither",
+  "slither_version": "0.11.6",
+  "solc": "0.8.28 (solcjs, via combined-json shim; sandbox has no native solc)",
+  "contract": "DrugTraceability.sol v2 (with WasteStatus)",
+  "total_findings": 20,
+  "by_impact": {
+    "Low": 5,
+    "Informational": 14,
+    "Optimization": 1
+  },
+  "by_check": {
+    "timestamp": 5,
+    "solc-version": 1,
+    "naming-convention": 11,
+    "unindexed-event-address": 2,
+    "immutable-states": 1
+  },
+  "findings": [
+    {
+      "impact": "Low",
+      "confidence": "Medium",
+      "check": "timestamp",
+      "description": "DrugTraceability.storeDocumentHash(uint256,string) (contracts/DrugTraceability.sol#101-105) uses timestamp for comparisons"
+    },
+    {
+      "impact": "Low",
+      "confidence": "Medium",
+      "check": "timestamp",
+      "description": "DrugTraceability.markDisposed(uint256) (contracts/DrugTraceability.sol#193-199) uses timestamp for comparisons"
+    },
+    {
+      "impact": "Low",
+      "confidence": "Medium",
+      "check": "timestamp",
+      "description": "DrugTraceability.approveBatch(uint256) (contracts/DrugTraceability.sol#79-83) uses timestamp for comparisons"
+    },
+    {
+      "impact": "Low",
+      "confidence": "Medium",
+      "check": "timestamp",
+      "description": "DrugTraceability.markExpired(uint256) (contracts/DrugTraceability.sol#182-188) uses timestamp for comparisons"
+    },
+    {
+      "impact": "Low",
+      "confidence": "Medium",
+      "check": "timestamp",
+      "description": "DrugTraceability.advanceStage(uint256) (contracts/DrugTraceability.sol#132-145) uses timestamp for comparisons"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "solc-version",
+      "description": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.getStageHistory(uint256)._batchId (contracts/DrugTraceability.sol#148) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.markExpired(uint256)._batchId (contracts/DrugTraceability.sol#182) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.createBatch(string)._drugName (contracts/DrugTraceability.sol#54) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.getDocumentHash(uint256)._batchId (contracts/DrugTraceability.sol#107) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.storeDocumentHash(uint256,string)._batchId (contracts/DrugTraceability.sol#101) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.advanceStage(uint256)._batchId (contracts/DrugTraceability.sol#132) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.getBatch(uint256)._batchId (contracts/DrugTraceability.sol#86) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.markDisposed(uint256)._batchId (contracts/DrugTraceability.sol#193) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.storeDocumentHash(uint256,string)._ipfsHash (contracts/DrugTraceability.sol#101) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.approveManufacturer(address)._manufacturer (contracts/DrugTraceability.sol#48) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "naming-convention",
+      "description": "Parameter DrugTraceability.approveBatch(uint256)._batchId (contracts/DrugTraceability.sol#79) is not in mixedCase"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "unindexed-event-address",
+      "description": "Event DrugTraceability.ManufacturerApproved(address) (contracts/DrugTraceability.sol#26) has address parameters but no indexed parameters"
+    },
+    {
+      "impact": "Informational",
+      "confidence": "High",
+      "check": "unindexed-event-address",
+      "description": "Event DrugTraceability.BatchCreated(uint256,string,address) (contracts/DrugTraceability.sol#27) has address parameters but no indexed parameters"
+    },
+    {
+      "impact": "Optimization",
+      "confidence": "High",
+      "check": "immutable-states",
+      "description": "DrugTraceability.eda (contracts/DrugTraceability.sol#7) should be immutable"
+    }
+  ]
+}

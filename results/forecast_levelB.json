@@ -1,0 +1,281 @@
+{
+  "note": "Level B forecasting experiment for Paper 2; reproduces evaluate_forecast_real.py settings",
+  "windows": [
+    {
+      "window": 1,
+      "test_start": "2019-06-11",
+      "test_end": "2019-07-10",
+      "train_days": 1986,
+      "Naive": {
+        "MAE": 4.895,
+        "RMSE": 7.4328,
+        "SMAPE": 24.8409,
+        "WAPE": 25.4926,
+        "Bias": -4.2017,
+        "MASE": 0.3957
+      },
+      "SeasonalNaive": {
+        "MAE": 7.5183,
+        "RMSE": 9.2186,
+        "SMAPE": 35.7725,
+        "WAPE": 39.1546,
+        "Bias": 3.5683,
+        "MASE": 0.6078
+      },
+      "Prophet": {
+        "MAE": 5.8338,
+        "RMSE": 6.75,
+        "SMAPE": 28.6929,
+        "WAPE": 30.3815,
+        "Bias": 3.1579,
+        "MASE": 0.4716
+      },
+      "ETS": {
+        "MAE": 4.9366,
+        "RMSE": 6.0844,
+        "SMAPE": 24.5201,
+        "WAPE": 25.7094,
+        "Bias": 1.4661,
+        "MASE": 0.3991
+      },
+      "SARIMA": {
+        "MAE": 4.7813,
+        "RMSE": 5.9256,
+        "SMAPE": 23.9944,
+        "WAPE": 24.9007,
+        "Bias": 0.9198,
+        "MASE": 0.3866
+      }
+    },
+    {
+      "window": 2,
+      "test_start": "2019-07-11",
+      "test_end": "2019-08-09",
+      "train_days": 2016,
+      "Naive": {
+        "MAE": 5.9392,
+        "RMSE": 7.4513,
+        "SMAPE": 32.2819,
+        "WAPE": 30.7795,
+        "Bias": 0.3042,
+        "MASE": 0.4834
+      },
+      "SeasonalNaive": {
+        "MAE": 6.6558,
+        "RMSE": 8.495,
+        "SMAPE": 36.4255,
+        "WAPE": 34.4936,
+        "Bias": -0.8625,
+        "MASE": 0.5418
+      },
+      "Prophet": {
+        "MAE": 6.6258,
+        "RMSE": 8.1715,
+        "SMAPE": 35.2509,
+        "WAPE": 34.3382,
+        "Bias": 1.3449,
+        "MASE": 0.5393
+      },
+      "ETS": {
+        "MAE": 6.5945,
+        "RMSE": 8.214,
+        "SMAPE": 35.4076,
+        "WAPE": 34.1758,
+        "Bias": 0.1359,
+        "MASE": 0.5368
+      },
+      "SARIMA": {
+        "MAE": 5.9755,
+        "RMSE": 7.6288,
+        "SMAPE": 32.6757,
+        "WAPE": 30.9678,
+        "Bias": -0.999,
+        "MASE": 0.4864
+      }
+    },
+    {
+      "window": 3,
+      "test_start": "2019-08-10",
+      "test_end": "2019-09-08",
+      "train_days": 2046,
+      "Naive": {
+        "MAE": 10.1202,
+        "RMSE": 11.8815,
+        "SMAPE": 71.0981,
+        "WAPE": 55.8503,
+        "Bias": -10.1202,
+        "MASE": 0.8272
+      },
+      "SeasonalNaive": {
+        "MAE": 8.1018,
+        "RMSE": 10.4711,
+        "SMAPE": 50.5537,
+        "WAPE": 44.7117,
+        "Bias": -4.7535,
+        "MASE": 0.6622
+      },
+      "Prophet": {
+        "MAE": 8.263,
+        "RMSE": 9.3306,
+        "SMAPE": 40.6302,
+        "WAPE": 45.601,
+        "Bias": 6.8867,
+        "MASE": 0.6754
+      },
+      "ETS": {
+        "MAE": 5.2481,
+        "RMSE": 6.887,
+        "SMAPE": 28.7337,
+        "WAPE": 28.9628,
+        "Bias": -2.1122,
+        "MASE": 0.429
+      },
+      "SARIMA": {
+        "MAE": 5.2137,
+        "RMSE": 7.2787,
+        "SMAPE": 28.7792,
+        "WAPE": 28.7727,
+        "Bias": -3.3999,
+        "MASE": 0.4262
+      }
+    },
+    {
+      "window": 4,
+      "test_start": "2019-09-09",
+      "test_end": "2019-10-08",
+      "train_days": 2076,
+      "Naive": {
+        "MAE": 13.5008,
+        "RMSE": 17.5767,
+        "SMAPE": 37.8994,
+        "WAPE": 36.5587,
+        "Bias": -10.9292,
+        "MASE": 1.1108
+      },
+      "SeasonalNaive": {
+        "MAE": 17.2763,
+        "RMSE": 21.8469,
+        "SMAPE": 55.8239,
+        "WAPE": 46.7824,
+        "Bias": -15.291,
+        "MASE": 1.4214
+      },
+      "Prophet": {
+        "MAE": 10.1005,
+        "RMSE": 12.2628,
+        "SMAPE": 27.73,
+        "WAPE": 27.3509,
+        "Bias": -0.7666,
+        "MASE": 0.831
+      },
+      "ETS": {
+        "MAE": 16.5994,
+        "RMSE": 21.2154,
+        "SMAPE": 50.3499,
+        "WAPE": 44.9493,
+        "Bias": -16.354,
+        "MASE": 1.3657
+      },
+      "SARIMA": {
+        "MAE": 16.8662,
+        "RMSE": 21.5667,
+        "SMAPE": 51.1526,
+        "WAPE": 45.6719,
+        "Bias": -16.6137,
+        "MASE": 1.3877
+      }
+    }
+  ],
+  "mean_across_windows": {
+    "Naive": {
+      "MAE": 8.6138,
+      "RMSE": 11.0856,
+      "SMAPE": 41.5301,
+      "WAPE": 37.1703,
+      "MASE": 0.7043,
+      "Bias": -6.2367,
+      "MASE_sd": 0.3288,
+      "windows_MASE_below_1": 3
+    },
+    "SeasonalNaive": {
+      "MAE": 9.888,
+      "RMSE": 12.5079,
+      "SMAPE": 44.6439,
+      "WAPE": 41.2856,
+      "MASE": 0.8083,
+      "Bias": -4.3347,
+      "MASE_sd": 0.4117,
+      "windows_MASE_below_1": 3
+    },
+    "Prophet": {
+      "MAE": 7.7058,
+      "RMSE": 9.1287,
+      "SMAPE": 33.076,
+      "WAPE": 34.4179,
+      "MASE": 0.6293,
+      "Bias": 2.6557,
+      "MASE_sd": 0.1589,
+      "windows_MASE_below_1": 4
+    },
+    "ETS": {
+      "MAE": 8.3446,
+      "RMSE": 10.6002,
+      "SMAPE": 34.7528,
+      "WAPE": 33.4493,
+      "MASE": 0.6826,
+      "Bias": -4.2161,
+      "MASE_sd": 0.4592,
+      "windows_MASE_below_1": 3
+    },
+    "SARIMA": {
+      "MAE": 8.2092,
+      "RMSE": 10.5999,
+      "SMAPE": 34.1505,
+      "WAPE": 32.5783,
+      "MASE": 0.6717,
+      "Bias": -5.0232,
+      "MASE_sd": 0.4791,
+      "windows_MASE_below_1": 3
+    }
+  },
+  "diebold_mariano_abs_loss": {
+    "Prophet_vs_Naive": {
+      "mean_loss_diff": -0.9080259974410436,
+      "DM_HLN": -1.0308447742127205,
+      "p_value": 0.30470420421991173,
+      "T": 120,
+      "nw_lag": 4
+    },
+    "Prophet_vs_SeasonalNaive": {
+      "mean_loss_diff": -2.18231766410771,
+      "DM_HLN": -2.1475442900084456,
+      "p_value": 0.033777938526386775,
+      "T": 120,
+      "nw_lag": 4
+    },
+    "Prophet_vs_ETS": {
+      "mean_loss_diff": -0.6388969234117342,
+      "DM_HLN": -0.5563770316866685,
+      "p_value": 0.5789978749510607,
+      "T": 120,
+      "nw_lag": 4
+    },
+    "Prophet_vs_SARIMA": {
+      "mean_loss_diff": -0.5034235081691258,
+      "DM_HLN": -0.418712138435487,
+      "p_value": 0.6761812727765406,
+      "T": 120,
+      "nw_lag": 4
+    }
+  },
+  "model_specs": {
+    "ETS_W1": "ETS(A,Ad,A), m=7",
+    "SARIMA_W1": "SARIMA(0, 1, 2)x(1, 0, 1, 7) (AIC-selected)",
+    "ETS_W2": "ETS(A,Ad,A), m=7",
+    "SARIMA_W2": "SARIMA(0, 1, 2)x(1, 0, 1, 7) (AIC-selected)",
+    "ETS_W3": "ETS(A,Ad,A), m=7",
+    "SARIMA_W3": "SARIMA(0, 1, 2)x(1, 0, 1, 7) (AIC-selected)",
+    "ETS_W4": "ETS(A,Ad,A), m=7",
+    "SARIMA_W4": "SARIMA(0, 1, 2)x(1, 0, 1, 7) (AIC-selected)"
+  }
+}

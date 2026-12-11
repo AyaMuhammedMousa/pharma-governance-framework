@@ -1,0 +1,117 @@
+{
+  "A_deployed_100_catalogue": {
+    "pool_size": 100,
+    "n_queries": 100,
+    "results": {
+      "deployed": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 29.3,
+        "same_ingredient_hit_at1_pct": 24.0,
+        "generic_equivalent_at3_pct": 12.3,
+        "median_price_ratio_suggested_over_query": 1.41,
+        "pct_suggestions_pricier_than_query": 71.7,
+        "pct_suggestions_discontinued": 0.0
+      },
+      "no_rating": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 28.0,
+        "same_ingredient_hit_at1_pct": 26.0,
+        "generic_equivalent_at3_pct": 11.3,
+        "median_price_ratio_suggested_over_query": 1.0,
+        "pct_suggestions_pricier_than_query": 49.7,
+        "pct_suggestions_discontinued": 0.0
+      },
+      "ingredient_aware": {
+        "same_class_at3_pct": 91.0,
+        "same_active_ingredient_at3_pct": 66.0,
+        "same_ingredient_hit_at1_pct": 82.0,
+        "generic_equivalent_at3_pct": 32.7,
+        "median_price_ratio_suggested_over_query": 1.01,
+        "pct_suggestions_pricier_than_query": 50.3,
+        "pct_suggestions_discontinued": 0.0
+      },
+      "random_same_class": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 28.4,
+        "same_ingredient_hit_at1_pct": 28.6,
+        "generic_equivalent_at3_pct": 11.6,
+        "median_price_ratio_suggested_over_query": 1.0,
+        "pct_suggestions_pricier_than_query": 49.2,
+        "pct_suggestions_discontinued": 0.0
+      },
+      "random_global": {
+        "same_class_at3_pct": 8.9,
+        "same_active_ingredient_at3_pct": 2.6,
+        "same_ingredient_hit_at1_pct": 2.2,
+        "generic_equivalent_at3_pct": 1.0,
+        "median_price_ratio_suggested_over_query": 1.0,
+        "pct_suggestions_pricier_than_query": 49.6,
+        "pct_suggestions_discontinued": 0.0
+      }
+    }
+  },
+  "B_full_catalogue_2000_queries": {
+    "pool_size": 104704,
+    "n_queries": 2000,
+    "results": {
+      "deployed": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 27.8,
+        "same_ingredient_hit_at1_pct": 29.0,
+        "generic_equivalent_at3_pct": 10.7,
+        "median_price_ratio_suggested_over_query": 1.5,
+        "pct_suggestions_pricier_than_query": 71.2,
+        "pct_suggestions_discontinued": 0.18
+      },
+      "no_rating": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 29.3,
+        "same_ingredient_hit_at1_pct": 30.2,
+        "generic_equivalent_at3_pct": 11.2,
+        "median_price_ratio_suggested_over_query": 0.99,
+        "pct_suggestions_pricier_than_query": 48.1,
+        "pct_suggestions_discontinued": 2.98
+      },
+      "ingredient_aware": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 99.9,
+        "same_ingredient_hit_at1_pct": 100.0,
+        "generic_equivalent_at3_pct": 98.8,
+        "median_price_ratio_suggested_over_query": 1.0,
+        "pct_suggestions_pricier_than_query": 50.1,
+        "pct_suggestions_discontinued": 2.38
+      },
+      "random_same_class": {
+        "same_class_at3_pct": 100.0,
+        "same_active_ingredient_at3_pct": 25.9,
+        "same_ingredient_hit_at1_pct": 26.1,
+        "generic_equivalent_at3_pct": 11.9,
+        "median_price_ratio_suggested_over_query": 1.0,
+        "pct_suggestions_pricier_than_query": 49.9,
+        "pct_suggestions_discontinued": 2.3
+      },
+      "random_global": {
+        "same_class_at3_pct": 17.7,
+        "same_active_ingredient_at3_pct": 4.3,
+        "same_ingredient_hit_at1_pct": 4.5,
+        "generic_equivalent_at3_pct": 1.9,
+        "median_price_ratio_suggested_over_query": 1.0,
+        "pct_suggestions_pricier_than_query": 50.0,
+        "pct_suggestions_discontinued": 2.34
+      }
+    }
+  },
+  "diagnostics": {
+    "spearman_derived_rating_vs_within_class_price_percentile": 0.721,
+    "derived_rating_formula": "3.0 + 0.8\u00b7[not discontinued] + (0.3 if single ingredient else 0.1) + 0.7\u00b7within-class price percentile + U(\u22120.2, 0.2) (clean_catalog.py)",
+    "n_therapeutic_classes": 10,
+    "n_primary_ingredients": 175
+  },
+  "notes": {
+    "k": 3,
+    "seed": 42,
+    "random_baselines_draws_per_query": 20,
+    "generic_equivalent": "same primary ingredient AND same primary strength AND same dosage form",
+    "ingredient_aware": "proposed extension; uses ingredient fields that are also the evaluation criterion, so it is an upper-bound illustration, not a fair competitor"
+  }
+}

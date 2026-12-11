@@ -1,0 +1,95 @@
+{
+  "per_operation": {
+    "createBatch": {
+      "gas_sepolia_post_glamsterdam_v2": 704720,
+      "gas_sepolia_pre_glamsterdam_v1": 175626,
+      "gas_local_pre_glamsterdam": 175690,
+      "gas_ratio_post_vs_pre": 4.01,
+      "confirm_s_median": 12.4,
+      "confirm_s_iqr": [
+        11.7,
+        193.2
+      ],
+      "confirm_s_mean": 236.0,
+      "n_over_60s": 5
+    },
+    "approveBatch": {
+      "gas_sepolia_post_glamsterdam_v2": 131546,
+      "gas_sepolia_pre_glamsterdam_v1": 49526,
+      "gas_local_pre_glamsterdam": 49526,
+      "gas_ratio_post_vs_pre": 2.66,
+      "confirm_s_median": 12.2,
+      "confirm_s_iqr": [
+        10.9,
+        12.4
+      ],
+      "confirm_s_mean": 108.8,
+      "n_over_60s": 2
+    },
+    "advanceStage": {
+      "gas_sepolia_post_glamsterdam_v2": 363676,
+      "gas_sepolia_pre_glamsterdam_v1": 98516,
+      "gas_local_pre_glamsterdam": 98516,
+      "gas_ratio_post_vs_pre": 3.69,
+      "confirm_s_median": 12.9,
+      "confirm_s_iqr": [
+        12.2,
+        23.9
+      ],
+      "confirm_s_mean": 108.7,
+      "n_over_60s": 3
+    },
+    "markExpired": {
+      "gas_sepolia_post_glamsterdam_v2": 132665,
+      "gas_sepolia_pre_glamsterdam_v1": null,
+      "gas_local_pre_glamsterdam": 50645,
+      "gas_ratio_post_vs_pre": 2.62,
+      "confirm_s_median": 12.1,
+      "confirm_s_iqr": [
+        11.7,
+        13.0
+      ],
+      "confirm_s_mean": 111.4,
+      "n_over_60s": 2
+    },
+    "markDisposed": {
+      "gas_sepolia_post_glamsterdam_v2": 34828,
+      "gas_sepolia_pre_glamsterdam_v1": null,
+      "gas_local_pre_glamsterdam": 33628,
+      "gas_ratio_post_vs_pre": 1.04,
+      "confirm_s_median": 11.9,
+      "confirm_s_iqr": [
+        11.2,
+        23.9
+      ],
+      "confirm_s_mean": 129.7,
+      "n_over_60s": 3
+    }
+  },
+  "all_100_tx": {
+    "confirm_s_median": 12.3,
+    "n_over_60s": 15,
+    "n_within_30s": 85,
+    "max_s": 1017.0
+  },
+  "lifecycle_gas_5ops": {
+    "post_glamsterdam": 1367435,
+    "pre_glamsterdam": 408005,
+    "ratio": 3.35
+  },
+  "sepolia_test_ETH_spent": 0.026868,
+  "mainnet_cost_usd_per_batch_lifecycle": {
+    "pre_glamsterdam|0.3gwei|$1802": 0.2206,
+    "pre_glamsterdam|0.3gwei|$2500": 0.306,
+    "pre_glamsterdam|1gwei|$1802": 0.7352,
+    "pre_glamsterdam|1gwei|$2500": 1.02,
+    "pre_glamsterdam|10gwei|$1802": 7.3523,
+    "pre_glamsterdam|10gwei|$2500": 10.2001,
+    "post_glamsterdam|0.3gwei|$1802": 0.7392,
+    "post_glamsterdam|0.3gwei|$2500": 1.0256,
+    "post_glamsterdam|1gwei|$1802": 2.4641,
+    "post_glamsterdam|1gwei|$2500": 3.4186,
+    "post_glamsterdam|10gwei|$1802": 24.6412,
+    "post_glamsterdam|10gwei|$2500": 34.1859
+  }
+}

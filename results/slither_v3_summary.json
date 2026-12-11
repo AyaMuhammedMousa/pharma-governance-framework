@@ -1,0 +1,33 @@
+{
+  "tool": "Slither 0.11.6",
+  "contract": "DrugTraceability v3",
+  "solc": "0.8.28",
+  "total_findings": 26,
+  "by_impact": {
+    "Low": 1,
+    "Informational": 25
+  },
+  "by_detector": [
+    {
+      "check": "naming-convention",
+      "impact": "Informational",
+      "count": 24
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "count": 1
+    },
+    {
+      "check": "solc-version",
+      "impact": "Informational",
+      "count": 1
+    }
+  ],
+  "high": 0,
+  "medium": 0,
+  "comparison_v2": {
+    "total_findings": 20,
+    "note": "v2: 5 Low, 14 Informational, 1 Optimization; no High/Medium"
+  }
+}

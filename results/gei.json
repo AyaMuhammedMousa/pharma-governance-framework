@@ -1,0 +1,199 @@
+{
+  "definition": "Paper 2 \u2013 Governance Enforcement Index (revision, Dec 2026).\nThe 14-item matrix used to assess v2 (before v3 was designed) is split into single operations: G1 and G14 each held\nseveral, and quarantine and release are separate operations. The split was made after v3 was built, without changing\nany intended actor, and is applied to v2 and v3 alike. The two operations open to everyone by design are reported\nseparately instead of entering the index. Distributor approval and revocation (new in v3) form a sensitivity variant.\n  GEI   = enforced restricted operations / all restricted operations\n  GEI_w = same, with a partial operation counted as 0.5 (sensitivity check)\n  GEG   = 1 - GEI (the enforcement gap)\nStatus codes: E enforced, P partial, D design only, N not implemented, O open by design (available).",
+  "operations": [
+    {
+      "id": "R1",
+      "operation": "Approve a manufacturer",
+      "intended_actor": "EDA",
+      "v2": "E",
+      "v3": "E",
+      "matrix_item": "G1"
+    },
+    {
+      "id": "R2",
+      "operation": "Revoke a manufacturer",
+      "intended_actor": "EDA",
+      "v2": "N",
+      "v3": "E",
+      "matrix_item": "G1"
+    },
+    {
+      "id": "R3",
+      "operation": "Create a batch",
+      "intended_actor": "Approved manufacturer",
+      "v2": "E",
+      "v3": "E",
+      "matrix_item": "G2"
+    },
+    {
+      "id": "R4",
+      "operation": "Approve a batch",
+      "intended_actor": "EDA",
+      "v2": "E",
+      "v3": "E",
+      "matrix_item": "G3"
+    },
+    {
+      "id": "R5",
+      "operation": "Ship (Manufactured to Shipped)",
+      "intended_actor": "Batch's manufacturer",
+      "v2": "D",
+      "v3": "E",
+      "matrix_item": "G4"
+    },
+    {
+      "id": "R6",
+      "operation": "Receive (Shipped to Received)",
+      "intended_actor": "Approved distributor",
+      "v2": "D",
+      "v3": "E",
+      "matrix_item": "G5"
+    },
+    {
+      "id": "R7",
+      "operation": "Deliver (Received to Delivered)",
+      "intended_actor": "Distributor holding the batch",
+      "v2": "D",
+      "v3": "E",
+      "matrix_item": "G6"
+    },
+    {
+      "id": "R8",
+      "operation": "Attach a certificate hash",
+      "intended_actor": "Batch's manufacturer",
+      "v2": "D",
+      "v3": "E",
+      "matrix_item": "G7"
+    },
+    {
+      "id": "R9",
+      "operation": "Declare a batch expired",
+      "intended_actor": "EDA",
+      "v2": "E",
+      "v3": "E",
+      "matrix_item": "G9"
+    },
+    {
+      "id": "R10",
+      "operation": "Record disposal",
+      "intended_actor": "Licensed operator (batch's manufacturer)",
+      "v2": "P",
+      "v3": "E",
+      "matrix_item": "G10"
+    },
+    {
+      "id": "R11",
+      "operation": "Role-scoped dashboard views",
+      "intended_actor": "Each stakeholder",
+      "v2": "D",
+      "v3": "P",
+      "matrix_item": "G12"
+    },
+    {
+      "id": "R12",
+      "operation": "Trigger state-changing API calls",
+      "intended_actor": "The role that owns the operation",
+      "v2": "P",
+      "v3": "E",
+      "matrix_item": "G13"
+    },
+    {
+      "id": "R13",
+      "operation": "Recall a batch",
+      "intended_actor": "EDA",
+      "v2": "N",
+      "v3": "E",
+      "matrix_item": "G14"
+    },
+    {
+      "id": "R14",
+      "operation": "Quarantine a batch",
+      "intended_actor": "EDA",
+      "v2": "N",
+      "v3": "E",
+      "matrix_item": "G14"
+    },
+    {
+      "id": "R15",
+      "operation": "Release a batch from quarantine",
+      "intended_actor": "EDA",
+      "v2": "N",
+      "v3": "E",
+      "matrix_item": "G14"
+    },
+    {
+      "id": "R16",
+      "operation": "Attach disposal evidence",
+      "intended_actor": "Batch's manufacturer, after disposal, once",
+      "v2": "N",
+      "v3": "E",
+      "matrix_item": "G14"
+    }
+  ],
+  "open_by_design": [
+    {
+      "id": "O1",
+      "operation": "Verify a document against its hash",
+      "intended_actor": "Anyone",
+      "v2": "N",
+      "v3": "O",
+      "matrix_item": "G8"
+    },
+    {
+      "id": "O2",
+      "operation": "Read batch data, history, waste status and hash",
+      "intended_actor": "Anyone",
+      "v2": "O",
+      "v3": "O",
+      "matrix_item": "G11"
+    }
+  ],
+  "v2": {
+    "restricted_operations": 16,
+    "enforced": 4,
+    "partial": 2,
+    "design_only": 5,
+    "not_implemented": 5,
+    "GEI": 0.25,
+    "GEI_weighted": 0.312,
+    "GEG": 0.75
+  },
+  "v3": {
+    "restricted_operations": 16,
+    "enforced": 15,
+    "partial": 1,
+    "design_only": 0,
+    "not_implemented": 0,
+    "GEI": 0.938,
+    "GEI_weighted": 0.969,
+    "GEG": 0.062
+  },
+  "extended_with_distributor_operations": {
+    "v2": {
+      "restricted_operations": 18,
+      "enforced": 4,
+      "partial": 2,
+      "design_only": 5,
+      "not_implemented": 7,
+      "GEI": 0.222,
+      "GEI_weighted": 0.278,
+      "GEG": 0.778
+    },
+    "v3": {
+      "restricted_operations": 18,
+      "enforced": 17,
+      "partial": 1,
+      "design_only": 0,
+      "not_implemented": 0,
+      "GEI": 0.944,
+      "GEI_weighted": 0.972,
+      "GEG": 0.056
+    }
+  },
+  "v2_wrong_party_tests": "v2_wrong_party.test.js: R1, R3, R4, R9 reject every wrong party; R5-R8 accept an outsider; R10 accepts another approved manufacturer",
+  "open_available": {
+    "v2": 1,
+    "v3": 2,
+    "of": 2
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "R1": {
+    "manufacturer": true,
+    "distributor": true,
+    "outsider": true
+  },
+  "R2": {
+    "exists": false
+  },
+  "R3": {
+    "EDA": true,
+    "distributor": true,
+    "outsider": true
+  },
+  "R4": {
+    "manufacturer": true,
+    "distributor": true,
+    "outsider": true
+  },
+  "R5-R7": {
+    "acceptedFromOutsider": {
+      "shipByOutsider": true,
+      "receiveByOutsider": true,
+      "deliverByOutsider": true
+    }
+  },
+  "R8": {
+    "acceptedFromOutsider": true
+  },
+  "R9": {
+    "manufacturer": true,
+    "distributor": true,
+    "outsider": true
+  },
+  "R10": {
+    "outsiderRejected": true,
+    "otherManufacturerAccepted": true
+  },
+  "R13-R15": {
+    "recallBatch": false,
+    "quarantineBatch": false,
+    "releaseQuarantine": false,
+    "attachDisposalEvidence": false
+  }
+}

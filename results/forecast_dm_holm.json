@@ -1,0 +1,604 @@
+{
+  "diebold_mariano_abs_loss": {
+    "tests": 32,
+    "significant_uncorrected": 16,
+    "significant_holm": 9,
+    "significant_holm_list": [
+      [
+        "M01AB",
+        "Prophet_vs_Naive",
+        0.0012,
+        -0.7310736083946563
+      ],
+      [
+        "M01AE",
+        "Prophet_vs_Naive",
+        0.0,
+        -0.9214091196484133
+      ],
+      [
+        "M01AE",
+        "Prophet_vs_SeasonalNaive",
+        0.0,
+        -0.8247424529817466
+      ],
+      [
+        "N02BA",
+        "Prophet_vs_Naive",
+        0.0007,
+        -0.6872866675985974
+      ],
+      [
+        "N02BA",
+        "Prophet_vs_SeasonalNaive",
+        0.0008,
+        -0.6160366675985973
+      ],
+      [
+        "N05C",
+        "Prophet_vs_SeasonalNaive",
+        0.0035,
+        -0.4449536327525883
+      ],
+      [
+        "R03",
+        "Prophet_vs_Naive",
+        0.0007,
+        1.3348650977259118
+      ],
+      [
+        "R06",
+        "Prophet_vs_Naive",
+        0.0361,
+        -1.5848591281571804
+      ],
+      [
+        "R06",
+        "Prophet_vs_SeasonalNaive",
+        0.0,
+        -1.2098591281571807
+      ]
+    ],
+    "rows": [
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.7310736083946563,
+        "stat": -4.2285226324814085,
+        "p": 4.6417566112122444e-05,
+        "p_holm": 0.0012068567189151835
+      },
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.584490275061323,
+        "stat": -3.133159896097322,
+        "p": 0.002177592924106353,
+        "p_holm": 0.05008463725444612
+      },
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.03205427113468471,
+        "stat": 1.2160743929130815,
+        "p": 0.2263633418129385,
+        "p_holm": 1
+      },
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": 0.06854988779242913,
+        "stat": 1.8060569267959563,
+        "p": 0.07343702495244875,
+        "p_holm": 1
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.9214091196484133,
+        "stat": -6.054995072058521,
+        "p": 1.683778472205688e-08,
+        "p_holm": 5.219713263837633e-07
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.8247424529817466,
+        "stat": -5.815201198628513,
+        "p": 5.19808436294511e-08,
+        "p_holm": 1.559425308883533e-06
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.06815907358983825,
+        "stat": -1.0553616716277179,
+        "p": 0.29339788218989815,
+        "p_holm": 1
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.10186644773021097,
+        "stat": -1.5012807533712533,
+        "p": 0.13593174270716069,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.6872866675985974,
+        "stat": -4.385737683088919,
+        "p": 2.5113990923752993e-05,
+        "p_holm": 0.0007283057367888368
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.6160366675985973,
+        "stat": -4.331787873390403,
+        "p": 3.1057424184632865e-05,
+        "p_holm": 0.0008385504529850873
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.0013409369263169824,
+        "stat": 0.028841927760545154,
+        "p": 0.977038975639418,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.00012484872757647646,
+        "stat": -0.0023100712562007875,
+        "p": 0.9981606995561627,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.9080259974410436,
+        "stat": -1.0308447742127205,
+        "p": 0.30470420421991173,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -2.18231766410771,
+        "stat": -2.1475442900084456,
+        "p": 0.033777938526386775,
+        "p_holm": 0.608002893474962
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.6388969234117342,
+        "stat": -0.5563770316866685,
+        "p": 0.5789978749510607,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.5034235081691258,
+        "stat": -0.418712138435487,
+        "p": 0.6761812727765406,
+        "p_holm": 1
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.7357252269829822,
+        "stat": -2.3866539827950772,
+        "p": 0.018578589780064103,
+        "p_holm": 0.37157179560128206
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.3040585603163155,
+        "stat": -1.04746449743295,
+        "p": 0.2970082389504507,
+        "p_holm": 1
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.382075874893457,
+        "stat": 1.9859089613864171,
+        "p": 0.04934235273569021,
+        "p_holm": 0.8388199965067336
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": 0.3593622143999214,
+        "stat": 1.767162119092767,
+        "p": 0.07976456679185318,
+        "p_holm": 1
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.7282869660859217,
+        "stat": -2.2368327886296977,
+        "p": 0.027159942828249184,
+        "p_holm": 0.5160389137367345
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.4449536327525883,
+        "stat": -3.9329125770849496,
+        "p": 0.00014153509604719616,
+        "p_holm": 0.003538377401179904
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.015221820371655167,
+        "stat": -1.2855226819377894,
+        "p": 0.20110579061675504,
+        "p_holm": 1
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.030347061580374448,
+        "stat": -1.7244959795246266,
+        "p": 0.08721484104871857,
+        "p_holm": 1
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": 1.3348650977259118,
+        "stat": 4.369933392805639,
+        "p": 2.6731015635661493e-05,
+        "p_holm": 0.0007484684377985218
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.8901349022740885,
+        "stat": -1.3919152785904712,
+        "p": 0.16654411565097615,
+        "p_holm": 1
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.6390388283816076,
+        "stat": 2.521816139046979,
+        "p": 0.012996529980725535,
+        "p_holm": 0.27292712959523624
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": 0.6528604674935944,
+        "stat": 2.6048257326347275,
+        "p": 0.01036424043009454,
+        "p_holm": 0.22801328946207988
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -1.5848591281571804,
+        "stat": -3.249557608342059,
+        "p": 0.0015029554123648925,
+        "p_holm": 0.03607092989675742
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -1.2098591281571807,
+        "stat": -7.612924376900044,
+        "p": 7.006839553014288e-12,
+        "p_holm": 2.2421886569645721e-10
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.11095684331712759,
+        "stat": -1.6288814232808313,
+        "p": 0.10598265103022153,
+        "p_holm": 1
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.12221712744299477,
+        "stat": -1.888774885574136,
+        "p": 0.061356227361303084,
+        "p_holm": 0.9816996377808493
+      }
+    ]
+  },
+  "diebold_mariano_abs_loss_h30": {
+    "tests": 32,
+    "significant_uncorrected": 11,
+    "significant_holm": 3,
+    "significant_holm_list": [
+      [
+        "M01AE",
+        "Prophet_vs_Naive",
+        0.0477,
+        -0.9214091196484133
+      ],
+      [
+        "M01AE",
+        "Prophet_vs_SeasonalNaive",
+        0.0001,
+        -0.8247424529817466
+      ],
+      [
+        "R06",
+        "Prophet_vs_SeasonalNaive",
+        0.0002,
+        -1.2098591281571807
+      ]
+    ],
+    "rows": [
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.7310736083946563,
+        "stat": -2.78426048485516,
+        "p": 0.006243174477020386,
+        "p_holm": 0.1685657108795504
+      },
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.584490275061323,
+        "stat": -2.85482881794095,
+        "p": 0.005081477912267207,
+        "p_holm": 0.1422813815434818
+      },
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.03205427113468471,
+        "stat": 1.5324575396216666,
+        "p": 0.12806382316485765,
+        "p_holm": 1
+      },
+      {
+        "category": "M01AB",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": 0.06854988779242913,
+        "stat": 1.6292861150253142,
+        "p": 0.10589686737075144,
+        "p_holm": 1
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.9214091196484133,
+        "stat": -3.232162122746027,
+        "p": 0.0015895523561340053,
+        "p_holm": 0.04768657068402016
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.8247424529817466,
+        "stat": -4.875873781971462,
+        "p": 3.3844972637808723e-06,
+        "p_holm": 0.00010830391244098792
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.06815907358983825,
+        "stat": -0.6767709357725011,
+        "p": 0.4998647163545278,
+        "p_holm": 1
+      },
+      {
+        "category": "M01AE",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.10186644773021097,
+        "stat": -0.9180923800792871,
+        "p": 0.36042757150167004,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.6872866675985974,
+        "stat": -2.038794844485636,
+        "p": 0.04368608485013392,
+        "p_holm": 0.9610938667029463
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.6160366675985973,
+        "stat": -3.1955973747309474,
+        "p": 0.0017869511048165254,
+        "p_holm": 0.05182158203967924
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.0013409369263169824,
+        "stat": 0.025827487208403943,
+        "p": 0.9794381987402958,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BA",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.00012484872757647646,
+        "stat": -0.0025409264345442302,
+        "p": 0.9979768908744076,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.9080259974410436,
+        "stat": -0.6938428739270018,
+        "p": 0.4891329568578682,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -2.18231766410771,
+        "stat": -1.1598751676016683,
+        "p": 0.24842148298378408,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.6388969234117342,
+        "stat": -0.2904840632618835,
+        "p": 0.7719515595141726,
+        "p_holm": 1
+      },
+      {
+        "category": "N02BE",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.5034235081691258,
+        "stat": -0.21289993947811875,
+        "p": 0.8317692949831534,
+        "p_holm": 1
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.7357252269829822,
+        "stat": -1.4325360341165934,
+        "p": 0.15461217422454365,
+        "p_holm": 1
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.3040585603163155,
+        "stat": -0.8250057417147404,
+        "p": 0.4110190579669031,
+        "p_holm": 1
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.382075874893457,
+        "stat": 2.7702153280878212,
+        "p": 0.0065014676532142435,
+        "p_holm": 0.16903815898357033
+      },
+      {
+        "category": "N05B",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": 0.3593622143999214,
+        "stat": 2.571010396761991,
+        "p": 0.011372347472545785,
+        "p_holm": 0.27293633934109884
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -0.7282869660859217,
+        "stat": -0.9299883656917335,
+        "p": 0.3542598325724169,
+        "p_holm": 1
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.4449536327525883,
+        "stat": -2.6889613249488713,
+        "p": 0.00819630039765018,
+        "p_holm": 0.2049075099412545
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.015221820371655167,
+        "stat": -1.221443177824088,
+        "p": 0.22433256565870963,
+        "p_holm": 1
+      },
+      {
+        "category": "N05C",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.030347061580374448,
+        "stat": -1.7994003946641561,
+        "p": 0.07448946945879653,
+        "p_holm": 1
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": 1.3348650977259118,
+        "stat": 2.483514325294621,
+        "p": 0.01440178955243665,
+        "p_holm": 0.33124115970604295
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -0.8901349022740885,
+        "stat": -0.7637316459203812,
+        "p": 0.4465387584943179,
+        "p_holm": 1
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": 0.6390388283816076,
+        "stat": 1.0942673387892217,
+        "p": 0.27604773980868047,
+        "p_holm": 1
+      },
+      {
+        "category": "R03",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": 0.6528604674935944,
+        "stat": 1.138179565328423,
+        "p": 0.25733180531629274,
+        "p_holm": 1
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_Naive",
+        "mean_loss_diff": -1.5848591281571804,
+        "stat": -1.3620778045997979,
+        "p": 0.1757460761632268,
+        "p_holm": 1
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_SeasonalNaive",
+        "mean_loss_diff": -1.2098591281571807,
+        "stat": -4.776497542686349,
+        "p": 5.134911523985153e-06,
+        "p_holm": 0.00015918225724353974
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_ETS",
+        "mean_loss_diff": -0.11095684331712759,
+        "stat": -1.3624111651778044,
+        "p": 0.1756411873524657,
+        "p_holm": 1
+      },
+      {
+        "category": "R06",
+        "comparison": "Prophet_vs_SARIMA",
+        "mean_loss_diff": -0.12221712744299477,
+        "stat": -1.7223304560484856,
+        "p": 0.08760766168229073,
+        "p_holm": 1
+      }
+    ]
+  }
+}

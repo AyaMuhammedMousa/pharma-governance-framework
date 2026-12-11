@@ -1,0 +1,481 @@
+{
+  "categories": {
+    "M01AB": {
+      "MASE_mean": {
+        "Naive": 1.0607,
+        "SeasonalNaive": 1.0101,
+        "Prophet": 0.8097,
+        "ETS": 0.7987,
+        "SARIMA": 0.7862
+      },
+      "MASE_sd": {
+        "Naive": 0.256,
+        "SeasonalNaive": 0.0829,
+        "Prophet": 0.0863,
+        "ETS": 0.0963,
+        "SARIMA": 0.0745
+      },
+      "WAPE": {
+        "Naive": 54.7684,
+        "SeasonalNaive": 52.7156,
+        "Prophet": 42.0928,
+        "ETS": 41.4921,
+        "SARIMA": 40.901
+      },
+      "windows_MASE_below_1": {
+        "Naive": 2,
+        "SeasonalNaive": 2,
+        "Prophet": 4,
+        "ETS": 4,
+        "SARIMA": 4
+      },
+      "rank": {
+        "SARIMA": 1,
+        "ETS": 2,
+        "Prophet": 3,
+        "SeasonalNaive": 4,
+        "Naive": 5
+      },
+      "best": "SARIMA",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0,
+        "SeasonalNaive": 0.0022,
+        "ETS": 0.2264,
+        "SARIMA": 0.0734
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet worse",
+        "SARIMA": "Prophet worse"
+      }
+    },
+    "M01AE": {
+      "MASE_mean": {
+        "Naive": 1.0429,
+        "SeasonalNaive": 1.0001,
+        "Prophet": 0.6331,
+        "ETS": 0.6633,
+        "SARIMA": 0.6782
+      },
+      "MASE_sd": {
+        "Naive": 0.2272,
+        "SeasonalNaive": 0.1651,
+        "Prophet": 0.1206,
+        "ETS": 0.0622,
+        "SARIMA": 0.041
+      },
+      "WAPE": {
+        "Naive": 67.4041,
+        "SeasonalNaive": 64.8257,
+        "Prophet": 41.5759,
+        "ETS": 43.2664,
+        "SARIMA": 44.1735
+      },
+      "windows_MASE_below_1": {
+        "Naive": 1,
+        "SeasonalNaive": 2,
+        "Prophet": 4,
+        "ETS": 4,
+        "SARIMA": 4
+      },
+      "rank": {
+        "Prophet": 1,
+        "ETS": 2,
+        "SARIMA": 3,
+        "SeasonalNaive": 4,
+        "Naive": 5
+      },
+      "best": "Prophet",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0,
+        "SeasonalNaive": 0.0,
+        "ETS": 0.2934,
+        "SARIMA": 0.1359
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet better",
+        "SARIMA": "Prophet better"
+      }
+    },
+    "N02BA": {
+      "MASE_mean": {
+        "Naive": 0.8255,
+        "SeasonalNaive": 0.7965,
+        "Prophet": 0.5471,
+        "ETS": 0.5465,
+        "SARIMA": 0.5471
+      },
+      "MASE_sd": {
+        "Naive": 0.2561,
+        "SeasonalNaive": 0.2237,
+        "Prophet": 0.1023,
+        "ETS": 0.0763,
+        "SARIMA": 0.0956
+      },
+      "WAPE": {
+        "Naive": 70.4068,
+        "SeasonalNaive": 66.5271,
+        "Prophet": 45.4829,
+        "ETS": 45.644,
+        "SARIMA": 45.6125
+      },
+      "windows_MASE_below_1": {
+        "Naive": 3,
+        "SeasonalNaive": 3,
+        "Prophet": 4,
+        "ETS": 4,
+        "SARIMA": 4
+      },
+      "rank": {
+        "ETS": 1,
+        "Prophet": 2,
+        "SARIMA": 3,
+        "SeasonalNaive": 4,
+        "Naive": 5
+      },
+      "best": "ETS",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0,
+        "SeasonalNaive": 0.0,
+        "ETS": 0.977,
+        "SARIMA": 0.9982
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet worse",
+        "SARIMA": "Prophet better"
+      }
+    },
+    "N02BE": {
+      "MASE_mean": {
+        "Naive": 0.7043,
+        "SeasonalNaive": 0.8083,
+        "Prophet": 0.6293,
+        "ETS": 0.6826,
+        "SARIMA": 0.6717
+      },
+      "MASE_sd": {
+        "Naive": 0.3288,
+        "SeasonalNaive": 0.4117,
+        "Prophet": 0.1589,
+        "ETS": 0.4592,
+        "SARIMA": 0.4791
+      },
+      "WAPE": {
+        "Naive": 37.1703,
+        "SeasonalNaive": 41.2856,
+        "Prophet": 34.4179,
+        "ETS": 33.4493,
+        "SARIMA": 32.5783
+      },
+      "windows_MASE_below_1": {
+        "Naive": 3,
+        "SeasonalNaive": 3,
+        "Prophet": 4,
+        "ETS": 3,
+        "SARIMA": 3
+      },
+      "rank": {
+        "Prophet": 1,
+        "SARIMA": 2,
+        "ETS": 3,
+        "Naive": 4,
+        "SeasonalNaive": 5
+      },
+      "best": "Prophet",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.3047,
+        "SeasonalNaive": 0.0338,
+        "ETS": 0.579,
+        "SARIMA": 0.6762
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet better",
+        "SARIMA": "Prophet better"
+      }
+    },
+    "N05B": {
+      "MASE_mean": {
+        "Naive": 0.7814,
+        "SeasonalNaive": 0.6965,
+        "Prophet": 0.6363,
+        "ETS": 0.5613,
+        "SARIMA": 0.5657
+      },
+      "MASE_sd": {
+        "Naive": 0.2318,
+        "SeasonalNaive": 0.1721,
+        "Prophet": 0.0634,
+        "ETS": 0.0981,
+        "SARIMA": 0.0938
+      },
+      "WAPE": {
+        "Naive": 51.4084,
+        "SeasonalNaive": 45.2806,
+        "Prophet": 41.7832,
+        "ETS": 36.7061,
+        "SARIMA": 37.0278
+      },
+      "windows_MASE_below_1": {
+        "Naive": 3,
+        "SeasonalNaive": 4,
+        "Prophet": 4,
+        "ETS": 4,
+        "SARIMA": 4
+      },
+      "rank": {
+        "ETS": 1,
+        "SARIMA": 2,
+        "Prophet": 3,
+        "SeasonalNaive": 4,
+        "Naive": 5
+      },
+      "best": "ETS",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0186,
+        "SeasonalNaive": 0.297,
+        "ETS": 0.0493,
+        "SARIMA": 0.0798
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet worse",
+        "SARIMA": "Prophet worse"
+      }
+    },
+    "N05C": {
+      "MASE_mean": {
+        "Naive": 1.8101,
+        "SeasonalNaive": 1.4982,
+        "Prophet": 1.0047,
+        "ETS": 1.0217,
+        "SARIMA": 1.0385
+      },
+      "MASE_sd": {
+        "Naive": 1.9964,
+        "SeasonalNaive": 0.2802,
+        "Prophet": 0.1261,
+        "ETS": 0.1359,
+        "SARIMA": 0.1336
+      },
+      "WAPE": {
+        "Naive": 237.5,
+        "SeasonalNaive": 193.9759,
+        "Prophet": 129.2414,
+        "ETS": 131.1007,
+        "SARIMA": 133.397
+      },
+      "windows_MASE_below_1": {
+        "Naive": 2,
+        "SeasonalNaive": 0,
+        "Prophet": 3,
+        "ETS": 3,
+        "SARIMA": 2
+      },
+      "rank": {
+        "Prophet": 1,
+        "ETS": 2,
+        "SARIMA": 3,
+        "SeasonalNaive": 4,
+        "Naive": 5
+      },
+      "best": "Prophet",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0272,
+        "SeasonalNaive": 0.0001,
+        "ETS": 0.2011,
+        "SARIMA": 0.0872
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet better",
+        "SARIMA": "Prophet better"
+      }
+    },
+    "R03": {
+      "MASE_mean": {
+        "Naive": 0.6343,
+        "SeasonalNaive": 1.0129,
+        "Prophet": 0.8622,
+        "ETS": 0.7527,
+        "SARIMA": 0.7503
+      },
+      "MASE_sd": {
+        "Naive": 0.1626,
+        "SeasonalNaive": 0.2986,
+        "Prophet": 0.146,
+        "ETS": 0.1015,
+        "SARIMA": 0.1068
+      },
+      "WAPE": {
+        "Naive": 91.4014,
+        "SeasonalNaive": 160.236,
+        "Prophet": 125.9612,
+        "ETS": 112.977,
+        "SARIMA": 112.4368
+      },
+      "windows_MASE_below_1": {
+        "Naive": 4,
+        "SeasonalNaive": 2,
+        "Prophet": 3,
+        "ETS": 4,
+        "SARIMA": 4
+      },
+      "rank": {
+        "Naive": 1,
+        "SARIMA": 2,
+        "ETS": 3,
+        "Prophet": 4,
+        "SeasonalNaive": 5
+      },
+      "best": "Naive",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0,
+        "SeasonalNaive": 0.1665,
+        "ETS": 0.013,
+        "SARIMA": 0.0104
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet worse",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet worse",
+        "SARIMA": "Prophet worse"
+      }
+    },
+    "R06": {
+      "MASE_mean": {
+        "Naive": 1.5576,
+        "SeasonalNaive": 1.372,
+        "Prophet": 0.7839,
+        "ETS": 0.8378,
+        "SARIMA": 0.8433
+      },
+      "MASE_sd": {
+        "Naive": 1.2882,
+        "SeasonalNaive": 0.289,
+        "Prophet": 0.0444,
+        "ETS": 0.0914,
+        "SARIMA": 0.0822
+      },
+      "WAPE": {
+        "Naive": 81.1039,
+        "SeasonalNaive": 80.4869,
+        "Prophet": 46.4877,
+        "ETS": 49.464,
+        "SARIMA": 49.8979
+      },
+      "windows_MASE_below_1": {
+        "Naive": 2,
+        "SeasonalNaive": 0,
+        "Prophet": 4,
+        "ETS": 4,
+        "SARIMA": 4
+      },
+      "rank": {
+        "Prophet": 1,
+        "ETS": 2,
+        "SARIMA": 3,
+        "SeasonalNaive": 4,
+        "Naive": 5
+      },
+      "best": "Prophet",
+      "DM_p_Prophet_vs": {
+        "Naive": 0.0015,
+        "SeasonalNaive": 0.0,
+        "ETS": 0.106,
+        "SARIMA": 0.0614
+      },
+      "DM_sign_Prophet_vs": {
+        "Naive": "Prophet better",
+        "SeasonalNaive": "Prophet better",
+        "ETS": "Prophet better",
+        "SARIMA": "Prophet better"
+      }
+    }
+  },
+  "aggregate": {
+    "Naive": {
+      "mean_MASE_over_categories": 1.0521,
+      "mean_rank": 4.38,
+      "categories_best": 1,
+      "mean_window_sd": 0.5934,
+      "windows_below_1_total": 20
+    },
+    "SeasonalNaive": {
+      "mean_MASE_over_categories": 1.0243,
+      "mean_rank": 4.25,
+      "categories_best": 0,
+      "mean_window_sd": 0.2404,
+      "windows_below_1_total": 16
+    },
+    "Prophet": {
+      "mean_MASE_over_categories": 0.7383,
+      "mean_rank": 2.0,
+      "categories_best": 4,
+      "mean_window_sd": 0.106,
+      "windows_below_1_total": 30
+    },
+    "ETS": {
+      "mean_MASE_over_categories": 0.7331,
+      "mean_rank": 2.0,
+      "categories_best": 2,
+      "mean_window_sd": 0.1401,
+      "windows_below_1_total": 30
+    },
+    "SARIMA": {
+      "mean_MASE_over_categories": 0.7351,
+      "mean_rank": 2.38,
+      "categories_best": 1,
+      "mean_window_sd": 0.1383,
+      "windows_below_1_total": 29
+    }
+  },
+  "dm_significance_counts": {
+    "Naive": {
+      "Prophet significantly better (p<0.05)": [
+        "M01AB",
+        "M01AE",
+        "N02BA",
+        "N05B",
+        "N05C",
+        "R06"
+      ],
+      "Prophet significantly worse (p<0.05)": [
+        "R03"
+      ]
+    },
+    "SeasonalNaive": {
+      "Prophet significantly better (p<0.05)": [
+        "M01AB",
+        "M01AE",
+        "N02BA",
+        "N02BE",
+        "N05C",
+        "R06"
+      ],
+      "Prophet significantly worse (p<0.05)": []
+    },
+    "ETS": {
+      "Prophet significantly better (p<0.05)": [],
+      "Prophet significantly worse (p<0.05)": [
+        "N05B",
+        "R03"
+      ]
+    },
+    "SARIMA": {
+      "Prophet significantly better (p<0.05)": [],
+      "Prophet significantly worse (p<0.05)": [
+        "R03"
+      ]
+    }
+  },
+  "protocol": "4 expanding rolling-origin windows of 30 days per category; same settings as forecast_levelB.py"
+}
