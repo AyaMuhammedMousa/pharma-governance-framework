@@ -1,0 +1,17 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+# dependencies and build output
+node_modules/
+venv/
+.venv/
+__pycache__/
+artifacts/
+cache/
+types/
+coverage/
+# raw datasets (download from Kaggle, see data/README.md)
+data/*.csv
+data/*.zip
+.DS_Store
